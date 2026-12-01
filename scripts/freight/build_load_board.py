@@ -61,6 +61,98 @@ ORACLE_NAME_RE = re.compile(r"freight[_ ]?load[_ ]?board", re.I)
 ORACLE_SUFFIXES = {".xlsx", ".xls", ".xml"}
 STATE_NAME = "load-board-oracle.json"
 
+# Raw Data columns for Meredith placeholder overrides (Jonathan 2026-11-30)
+COL_ORDER = 4  # D Order #
+COL_EST_SYSDATE = 20  # T Est. Line Charges Sysdate
+COL_FRT_REC_NO_OE = 58  # BF Frt Rec (No OE changes)
+
+
+def _est_override_csv() -> Path | None:
+    """Prefer kit _pipeline/overrides, then repo scripts/freight/overrides."""
+    import os
+
+    env = (os.environ.get("FREIGHT_EST_OVERRIDE_CSV") or "").strip()
+    if env and Path(env).is_file():
+        return Path(env)
+    kit = (os.environ.get("FREIGHT_HANDOFF_KIT") or r"C:\Users\isunderland\FreightHandoff").strip()
+    cands = [
+        Path(kit) / "_pipeline" / "overrides" / "est_sysdate_overrides.csv",
+        Path(__file__).resolve().parent / "overrides" / "est_sysdate_overrides.csv",
+    ]
+    for p in cands:
+        if p.is_file():
+            return p
+    return None
+
+
+def apply_est_sysdate_overrides_excel(ws, last_data: int, csv_path: Path) -> int:
+    """Replace Est Sysdate + Frt Rec No OE on listed Order #s (scale multi-row orders)."""
+    ov = pd.read_csv(csv_path)
+    ov["Order #"] = pd.to_numeric(ov["Order #"], errors="coerce")
+    ov["override_est"] = pd.to_numeric(ov["override_est"], errors="coerce")
+    ov = ov.dropna(subset=["Order #", "override_est"]).drop_duplicates(subset=["Order #"])
+    targets = {float(r["Order #"]): float(r["override_est"]) for _, r in ov.iterrows()}
+    if not targets or last_data < 2:
+        return 0
+
+    order_vals = ws.Range(ws.Cells(2, COL_ORDER), ws.Cells(last_data, COL_ORDER)).Value
+    est_vals = ws.Range(ws.Cells(2, COL_EST_SYSDATE), ws.Cells(last_data, COL_EST_SYSDATE)).Value
+    frt_vals = ws.Range(ws.Cells(2, COL_FRT_REC_NO_OE), ws.Cells(last_data, COL_FRT_REC_NO_OE)).Value
+
+    def _col_to_list(block) -> list:
+        if block is None:
+            return []
+        if not isinstance(block, tuple):
+            return [block]
+        # Single column: ((v,), (v,), ...) or flat for 1 cell
+        out = []
+        for item in block:
+            if isinstance(item, tuple):
+                out.append(item[0] if item else None)
+            else:
+                out.append(item)
+        return out
+
+    orders = _col_to_list(order_vals)
+    est = _col_to_list(est_vals)
+    frt = _col_to_list(frt_vals)
+    n = min(len(orders), len(est), len(frt), last_data - 1)
+    # index rows by order
+    from collections import defaultdict
+
+    by_order: dict[float, list[int]] = defaultdict(list)
+    for i in range(n):
+        try:
+            oid = float(orders[i]) if orders[i] is not None else None
+        except (TypeError, ValueError):
+            oid = None
+        if oid is not None and oid in targets:
+            by_order[oid].append(i)
+
+    matched = 0
+    for oid, idxs in by_order.items():
+        target = targets[oid]
+        matched += 1
+        cur_est = sum(float(est[i] or 0) for i in idxs)
+        cur_frt = sum(float(frt[i] or 0) for i in idxs)
+        for col_vals, cur in ((est, cur_est), (frt, cur_frt)):
+            if abs(cur) < 1e-9:
+                col_vals[idxs[0]] = target
+                for i in idxs[1:]:
+                    col_vals[i] = 0.0
+            else:
+                scale = target / cur
+                for i in idxs:
+                    col_vals[i] = float(col_vals[i] or 0) * scale
+
+    # Write back only touched rows (value constants — formula broken on purpose for overrides)
+    for oid, idxs in by_order.items():
+        for i in idxs:
+            r = 2 + i
+            ws.Cells(r, COL_EST_SYSDATE).Value = est[i]
+            ws.Cells(r, COL_FRT_REC_NO_OE).Value = frt[i]
+    return matched
+
 
 def data_root() -> Path:
     import os
@@ -814,6 +906,49 @@ def build_workbook(source: Path, template: Path, dest: Path, skip_pivots: bool =
         log("Calculating ...")
         excel.Calculation = XL_CALC_AUTOMATIC
         excel.CalculateUntilAsyncQueriesDone()
+
+        # Jonathan 2026-11-30: Meredith placeholder rates re-price Est. Line Charges Sysdate
+        # on shipped Retail orders. Discover new placeholder-lane orders, then apply
+        # overrides onto T (Est Sysdate) and BF (Frt Rec No OE) before pivots / publish.
+        ov_csv = _est_override_csv()
+        if ov_csv is not None:
+            try:
+                from est_sysdate_overrides import (
+                    discover_and_append_placeholder_orders,
+                    find_prior_ytd_xlsb,
+                    load_raw_xlsb,
+                )
+                import os as _os
+
+                kit = Path(
+                    (_os.environ.get("FREIGHT_HANDOFF_KIT") or r"C:\Users\isunderland\FreightHandoff").strip()
+                )
+                wb.Save()
+                raw_now = load_raw_xlsb(Path(local_book))
+                prior = find_prior_ytd_xlsb(kit, current_name=Path(dest).name if dest else None)
+                qlog = kit / "_pipeline" / "_quality_log"
+                disc = discover_and_append_placeholder_orders(
+                    raw_now, prior, ov_csv, quality_log=qlog
+                )
+                if disc.get("appended"):
+                    log(
+                        f"Auto-appended {disc['appended']} new placeholder-lane "
+                        f"Order #s to {ov_csv.name}"
+                    )
+                if disc.get("needs_manual"):
+                    log(
+                        f"WARNING: {disc['needs_manual']} new placeholder-lane orders "
+                        f"have no prior Est — see {qlog / 'new_placeholder_orders_WARN.txt'} "
+                        f"(convert/email continues)"
+                    )
+            except Exception as exc:
+                log(f"Placeholder discovery warning (continuing with existing CSV): {exc}")
+
+            n_ov = apply_est_sysdate_overrides_excel(ws, last_data, ov_csv)
+            log(f"Est Sysdate placeholder overrides applied: {n_ov} order(s) from {ov_csv.name}")
+            excel.CalculateUntilAsyncQueriesDone()
+        else:
+            log("No est_sysdate_overrides.csv found — skipping placeholder overrides")
 
         if skip_pivots:
             log("Skipping pivot refresh (--skip-pivots)")

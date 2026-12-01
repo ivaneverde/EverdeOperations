@@ -1,0 +1,34 @@
+---
+description: Freight YTD swings — auto-correct Est Sysdate and still send Monday email; dig past the column when ops asks why
+alwaysApply: true
+---
+
+# Freight YTD swings — Monday send first, deep dig when asked
+
+Lesson from 2026-11-30: Meredith’s quote-placeholder piece rates re-priced shipped Retail orders via Oracle `Est. Line Charges Sysdate`. Automated Monday email went out with inflated YTD before rate-card forensics.
+
+**Ivan 2026-12-01:** Do **not** block the Monday Freight Dashboard email on Est Sysdate guards. Auto-correct and send; escalate via WARN logs + email action items.
+
+## Monday publish (unattended)
+
+- Apply `est_sysdate_overrides.csv` every convert + kit run.
+- Auto-append / auto-freeze shared Retail movers to **prior-week Est** when restatement is large.
+- Run health checks and put results in the email **Data check** section in plain language (for Justin / Juanita / Jim) — send proceeds. Keep jargon for logs / Ivan–Jonathan threads.
+- Only hard email block: true **source-integrity STOP** (duplicate / bad source) or missing workbook.
+- Goal: Justin / Juanita / Jim get the dashboard **and** quality reporting every Monday without babysitting.
+
+## When someone asks why YTD moved (Justin / Jonathan / ops)
+
+Do **not** stop at “Est Sysdate restated.” Deliver:
+
+1. **Mechanism** — which source column(s) moved on shared Order #s vs prior week.
+2. **Cause** — rate card / placeholders / who-when if knowable.
+3. **Size split** — placeholder lanes vs ordinary new-card lift; top lanes/customers.
+4. **Fix** — overrides already applied or options if policy changes (e.g. freeze all 2026).
+
+## Related paths
+
+- Overrides: `FreightHandoff/_pipeline/overrides/est_sysdate_overrides.csv`
+- Health: `FreightHandoff/_pipeline/scripts/est_sysdate_overrides.py` (`run_weekly_est_health`)
+- Convert: `scripts/freight/build_load_board.py`
+- Email: `scripts/freight/compose_dashboard_email.py`

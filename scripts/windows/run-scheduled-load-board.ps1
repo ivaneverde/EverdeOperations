@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Monday 8:00 AM: move Fila's freight_load_board dump off everde_prod and write
+  Monday 7:00 AM: move Fila's freight_load_board dump off everde_prod and write
   Juanita-format Everde Freight Data YTD .xlsb to Load Board 2026 + WeeklyDrop.
 
 .DESCRIPTION

@@ -1,11 +1,13 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Daily check (default 10:00 AM local): move the newest Oracle freight_load_board dump from
-  \\10.178.0.201\OracleShare\everde_prod into Freight\WeeklyDrop\archive, rebuild Juanita-format
-  Everde Freight Data YTD .xlsb into the Load Board 2026 folder and WeeklyDrop, then publish the
-  dashboard if raw changed.
-  Runs update.py with --skip-fuel-check so Task Scheduler never blocks on the fuel_data.py [y/N] prompt.
+  Freight DailyCheck — Monday-primary with rare catch-up only.
+
+  Normal week: do nothing Tue–Sun. Monday LoadBoard (7:00) + DashboardEmail (7:45 / 9:15)
+  own convert, kit rebuild, Blob, and Outlook email.
+
+  Catch-up (rare): if this week's Monday email never landed (technical failure), DailyCheck
+  may convert a late dump and/or retry the dashboard email. Pass -Force to override.
 #>
 param([switch]$Force)
 
@@ -20,7 +22,43 @@ if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Forc
 $logFile = Join-Path $logDir ("freight-{0:yyyyMMdd-HHmmss}.log" -f (Get-Date))
 Start-Transcript -Path $logFile -Append | Out-Null
 
+function Get-ThisWeekMonday {
+  $d = (Get-Date).Date
+  while ($d.DayOfWeek -ne [DayOfWeek]::Monday) {
+    $d = $d.AddDays(-1)
+  }
+  return $d
+}
+
+function Test-MondayFreightComplete {
+  param([string]$RepoRoot, [datetime]$WeekMonday)
+  $email = Get-PipelineState $RepoRoot "freight-dashboard-email"
+  if (-not $email -or -not $email.sentDate) { return $false }
+  try {
+    $sent = [datetime]::Parse($email.sentDate).Date
+  } catch {
+    return $false
+  }
+  # Sent on this week's Monday (or later same week) counts as done.
+  return ($sent -ge $WeekMonday.Date)
+}
+
 try {
+  $now = Get-Date
+  $weekMonday = Get-ThisWeekMonday
+  $isMonday = $now.DayOfWeek -eq [DayOfWeek]::Monday
+  $mondayDone = Test-MondayFreightComplete -RepoRoot $RepoRoot -WeekMonday $weekMonday
+
+  if (-not $Force -and -not $isMonday -and $mondayDone) {
+    Write-Host ("Freight Monday already complete for week of {0:yyyy-MM-dd} (sentDate recorded). No mid-week convert/rebuild/email." -f $weekMonday) -ForegroundColor Cyan
+    exit 0
+  }
+
+  if (-not $Force -and -not $isMonday -and -not $mondayDone) {
+    Write-Host ("Freight Monday incomplete for week of {0:yyyy-MM-dd} — rare catch-up (convert + email retry)." -f $weekMonday) -ForegroundColor Yellow
+  }
+
+  # --- Convert (Monday primary, or catch-up if Monday incomplete / -Force) ---
   Write-Host "Building Load Board xlsb from Oracle archive dump (if new)..." -ForegroundColor Cyan
   $buildScript = Join-Path $RepoRoot "scripts\freight\run-load-board-from-archive.ps1"
   & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $buildScript
@@ -28,18 +66,35 @@ try {
     Write-Warning "freight build-load-board exited $LASTEXITCODE (continuing with sync / WeeklyDrop contents)"
   }
 
-  $isMondayCatchup = (Get-Date).DayOfWeek -eq [DayOfWeek]::Monday
-  if ($isMondayCatchup) {
-    $emailScript = Join-Path $PSScriptRoot "run-scheduled-freight-dashboard-email.ps1"
-    if (Test-Path -LiteralPath $emailScript) {
-      Write-Host "Monday catch-up: dashboard email if today's Juanita xlsb exists and was not already sent..." -ForegroundColor Cyan
-      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $emailScript -WaitMinutes 0
-      if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Monday dashboard email catch-up exited $LASTEXITCODE"
-      }
+  # --- Dashboard email: leave morning to dedicated 7:45 / 9:15 tasks; DailyCheck after 9:30 only ---
+  $emailScript = Join-Path $PSScriptRoot "run-scheduled-freight-dashboard-email.ps1"
+  $runEmail = $false
+  if ($Force) {
+    $runEmail = $true
+  } elseif ($isMonday) {
+    # Dedicated Monday task owns convert→kit→email until after 9:15 catch-up window.
+    $emailOwnerUntil = $now.Date.AddHours(9).AddMinutes(30)
+    if ($now -lt $emailOwnerUntil) {
+      Write-Host "Monday before 9:30 AM: leaving kit/email to Everde-Freight-DashboardEmail-Monday (7:45 + 9:15)." -ForegroundColor Cyan
+    } elseif (-not $mondayDone) {
+      $runEmail = $true
+      Write-Host "Monday catch-up (after 9:30): retry dashboard email if not already sent..." -ForegroundColor Cyan
+    } else {
+      Write-Host "Monday email already sent this week. Skipping." -ForegroundColor Cyan
+    }
+  } elseif (-not $mondayDone) {
+    $runEmail = $true
+    Write-Host "Catch-up: Monday email missing — retrying dashboard email..." -ForegroundColor Yellow
+  }
+
+  if ($runEmail -and (Test-Path -LiteralPath $emailScript)) {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $emailScript -WaitMinutes 0
+    if ($LASTEXITCODE -ne 0) {
+      Write-Warning "Freight dashboard email catch-up exited $LASTEXITCODE"
     }
   }
 
+  # Light sync only (no legacy DataDrops kit). Keep freight.json fingerprints current.
   Write-Host "Syncing freight raw from Load Board share..." -ForegroundColor Cyan
   $syncScript = Join-Path $RepoRoot "scripts\freight\sync-freight-from-source.ps1"
   & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $syncScript
@@ -83,7 +138,6 @@ try {
   }
 
   $raw = NewestFreightRaw $weeklyDrop
-  # Prefer canonical name in WeeklyDrop; sync already strips Ivan's → Everde Freight Data*
   if ($raw -and $raw.Name -match "^Ivan'?s\s+") {
     $canon = Get-CanonicalFreightRawName $raw.Name
     $canonPath = Join-Path $weeklyDrop $canon
@@ -93,57 +147,68 @@ try {
     }
     $raw = Get-Item -LiteralPath $canonPath
   }
-  $dash = Newest @(
-    "Everde Freight Dashboard*.xlsx",
-    "Everde_Freight_Dashboard*.xlsx",
-    "Everde_Freight_Dashboard*.xlsb",
-    "Everde Freight Dashboard*.xlsb"
-  )
+
+  # Prefer this week's dated handoff dashboard over older WeeklyDrop copies.
+  $kit = if ($env:FREIGHT_HANDOFF_KIT) {
+    ($env:FREIGHT_HANDOFF_KIT.Trim() -replace "/", "\").TrimEnd("\")
+  } else {
+    "C:\Users\isunderland\FreightHandoff"
+  }
+  $dash = $null
+  if (Test-Path -LiteralPath $kit) {
+    $dash = Get-ChildItem -LiteralPath $kit -Filter "Everde_Freight_Dashboard_*.xlsx" -File -ErrorAction SilentlyContinue |
+      Where-Object { $_.Name -notlike "*fill-rate*" } |
+      Sort-Object LastWriteTime -Descending |
+      Select-Object -First 1
+  }
+  if (-not $dash) {
+    $dash = Newest @(
+      "Everde_Freight_Dashboard_*.xlsx",
+      "Everde Freight Dashboard*.xlsx",
+      "Everde_Freight_Dashboard*.xlsb",
+      "Everde Freight Dashboard*.xlsb"
+    )
+  }
 
   $prev = Get-PipelineState $RepoRoot "freight"
-
   $rawFp = Get-FileFingerprint $raw
   $dashFp = Get-FileFingerprint $dash
-
-  $rawNew = $Force -or (Test-WeeklyDropNeedsProcessing $raw $prev.raw $prev)
   $dashNew = $Force -or (Test-WeeklyDropNeedsProcessing $dash $prev.dashboard $prev)
 
-  Push-Location $RepoRoot
-
-  if ($rawNew -and $raw) {
-    $isMonday = (Get-Date).DayOfWeek -eq [DayOfWeek]::Monday
-    if ($isMonday) {
-      Write-Host "Monday: skipping legacy DataDrops update.py (9:00 AM handoff-kit job owns the Excel dashboard email)." -ForegroundColor Cyan
-    } else {
-      Write-Host "New raw freight file: $($raw.Name). Running update.py pipeline (non-interactive)..." -ForegroundColor Green
-      & npm run freight:update-weekly -- -SkipFuelCheck
-      if ($LASTEXITCODE -ne 0) {
-        Write-Warning "freight:update-weekly exited $LASTEXITCODE (may still publish if dashboard was copied)"
-      }
-      $dash = Newest @(
-        "Everde Freight Dashboard*.xlsx",
-        "Everde_Freight_Dashboard*.xlsx",
-        "Everde_Freight_Dashboard*.xlsb",
-        "Everde Freight Dashboard*.xlsb"
-      )
-      $dashFp = Get-FileFingerprint $dash
-      $dashNew = $true
-    }
+  # Never run legacy DataDrops\Freight\_pipeline update.py — Monday handoff kit only.
+  if ($raw -and (Test-WeeklyDropNeedsProcessing $raw $prev.raw $prev)) {
+    Write-Host "Raw fingerprint updated ($($raw.Name)); no mid-week kit rebuild." -ForegroundColor Cyan
   }
 
   if (-not $dash) {
-    Write-Host "No dashboard workbook in WeeklyDrop yet." -ForegroundColor Yellow
+    Write-Host "No dashboard workbook found to publish." -ForegroundColor Yellow
+    Set-PipelineState $RepoRoot "freight" @{
+      raw         = $rawFp
+      dashboard   = $null
+      processedAt = (Get-Date).ToUniversalTime().ToString("o")
+    }
     exit 0
   }
 
   if (-not $dashNew) {
     Write-Host "No new freight dashboard since last publish." -ForegroundColor Cyan
+    Set-PipelineState $RepoRoot "freight" @{
+      raw         = $rawFp
+      dashboard   = $dashFp
+      processedAt = (Get-Date).ToUniversalTime().ToString("o")
+    }
     exit 0
   }
 
+  # Only Blob-publish when Monday catch-up produced a newer workbook (or -Force).
   Write-Host "Publishing freight dashboard: $($dash.Name)" -ForegroundColor Green
-  & npm run freight:extract-publish
-  if ($LASTEXITCODE -ne 0) { throw "freight:extract-publish failed with exit $LASTEXITCODE" }
+  Push-Location $RepoRoot
+  try {
+    & npm run freight:extract-publish
+    if ($LASTEXITCODE -ne 0) { throw "freight:extract-publish failed with exit $LASTEXITCODE" }
+  } finally {
+    Pop-Location -ErrorAction SilentlyContinue
+  }
 
   Set-PipelineState $RepoRoot "freight" @{
     raw         = $rawFp
@@ -152,6 +217,5 @@ try {
   }
   Write-Host "Freight Blob publish complete." -ForegroundColor Green
 } finally {
-  Pop-Location -ErrorAction SilentlyContinue
   Stop-Transcript | Out-Null
 }

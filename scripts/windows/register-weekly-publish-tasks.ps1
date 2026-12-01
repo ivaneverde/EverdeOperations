@@ -7,14 +7,15 @@
   Schedules three per-user tasks on THIS machine (easy to re-run on a different PC later):
 
     Everde-SalesPlan-DailyCheck     8:00 AM + 12:00 PM + 2:30 PM daily — Sales Plan Review\WeeklyDrop -> Azure Blob
-    Everde-Freight-LoadBoard-Monday     Monday 8:00 AM — Fila everde_prod dump -> Juanita 2026 xlsb
-    Everde-Freight-DashboardEmail-Monday Monday 9:00 AM — handoff-kit dashboard + Blob publish + team email
+    Everde-Freight-LoadBoard-Monday     Monday 7:00 AM — Fila everde_prod dump -> Juanita 2026 xlsb
+    Everde-Freight-DashboardEmail-Monday Monday 7:45 AM (+ 9:15 catch-up) — kit + Blob + team email (out by ~9)
     Everde-Retail-DailyCheck       10:00 AM + 12:00 PM + 2:30 PM daily — SalesOpportunity feeds -> Azure Blob when changed
     Everde-Weather-DailyCheck       9:30 AM + 12:00 PM + 2:30 PM daily — Weather Data share scripts -> Blob JSON
     Everde-Nursery-DailyCheck       1:30 PM + 2:30 PM daily — Inventory Metrics xlsb -> HTML + git push when changed
     Everde-NurserySupply-GmailFetch  4:00 AM daily — Gmail XXTT inventory .xls → DataDrops + email Jonathan that file only
     Everde-NurserySupply-DailyCheck  9:00 AM daily — XXTT drop → supply HTML + Blob + git push (no forward)
     Everde-WCRO-DailyCheck          11:00 AM + 12:00 PM + 2:30 PM daily — newest KAOWT _HANDOFF_WCRO_* pack -> Blob
+    Afternoon 2:30 PM catch-up is intentional for late drops; each job no-ops if morning fingerprints unchanged.
   Times use the **Windows local clock**. Set the PC to Pacific time, or pass -SalesPlanTime /
   -FreightTime / -NurseryTime / -NurserySupplyTime / -NurserySupplyGmailTime adjusted for your timezone.
 
@@ -36,8 +37,8 @@ param(
   [string]$NurserySupplyTime = "09:00",
   [string]$NurserySupplyGmailTime = "04:00",
   [string]$WcroTime = "11:00",
-  [string]$LoadBoardTime = "08:00",
-  [string]$FreightDashboardEmailTime = "09:00",
+  [string]$LoadBoardTime = "07:00",
+  [string]$FreightDashboardEmailTime = "07:45",
   [string]$AgentLabel = "",
   [switch]$Unregister
 )
@@ -52,35 +53,35 @@ $tasks = @(
     Time = $SalesPlanTime
     Script = "run-scheduled-sales-plan.ps1"
     Schedule = "Daily"
-    Description = "Daily: if new files in Sales Plan Review WeeklyDrop, extract and publish to Azure Blob."
+    Description = "Daily: if new files in Sales Plan Review WeeklyDrop, extract and publish to Azure Blob. Afternoon catch-up no-ops when fingerprints unchanged."
   },
   @{
     Name = "Everde-Freight-DailyCheck"
     Time = $FreightTime
     Script = "run-scheduled-freight.ps1"
     Schedule = "Daily"
-    Description = "Daily: move Oracle freight_load_board dump from everde_prod to WeeklyDrop archive; rebuild xlsb to Juanita Load Board + WeeklyDrop; pipeline + Blob when changed."
+    Description = "Freight is Monday-primary (7am convert / 7:45 kit, email by 9). DailyCheck no-ops Tue-Sun when Monday email already sent; rare catch-up only if Monday failed."
   },
   @{
     Name = "Everde-Retail-DailyCheck"
     Time = $RetailTime
     Script = "run-scheduled-retail-build.ps1"
     Schedule = "Daily"
-    Description = "Daily: build retail workbooks from share sources when feeds change, then extract and publish to Azure Blob."
+    Description = "Daily: build retail workbooks from share sources when feeds change, then extract and publish to Azure Blob. Catch-up skips if sources unchanged."
   },
   @{
     Name = "Everde-Weather-DailyCheck"
     Time = $WeatherTime
     Script = "run-scheduled-weather.ps1"
     Schedule = "Daily"
-    Description = "Daily: Open-Meteo fetch on Weather Data share, refresh portal weather JSON, publish to Azure Blob."
+    Description = "Daily: Open-Meteo fetch on Weather Data share, refresh portal weather JSON, publish to Azure Blob. Drop-file extract skips if unchanged."
   },
   @{
     Name = "Everde-Nursery-DailyCheck"
     Time = $NurseryTime
     Script = "run-scheduled-nursery.ps1"
     Schedule = "Daily"
-    Description = "Daily: if new Inventory Metrics xlsb, refresh nursery HTML and git push for Vercel."
+    Description = "Daily: if new Inventory Metrics xlsb, refresh nursery HTML and git push for Vercel. Catch-up skips if unchanged."
   },
   @{
     Name = "Everde-NurserySupply-GmailFetch"
@@ -101,7 +102,7 @@ $tasks = @(
     Time = $WcroTime
     Script = "run-scheduled-wcro.ps1"
     Schedule = "Daily"
-    Description = "Daily: if KAOWT dropped a new _HANDOFF_WCRO_* pack, extract → data/wcro_data.json → Azure Blob (portal + Teams bots)."
+    Description = "Daily: if KAOWT dropped a new _HANDOFF_WCRO_* pack, extract → Blob. Catch-up skips if pack unchanged."
   },
   @{
     Name = "Everde-Freight-LoadBoard-Monday"
@@ -109,18 +110,17 @@ $tasks = @(
     Script = "run-scheduled-load-board.ps1"
     Schedule = "Weekly"
     Day = "Monday"
-    Description = "Monday 8:00 AM: move Fila freight_load_board dump off everde_prod and write Juanita-format YTD xlsb to Load Board 2026."
+    Description = "Monday 7:00 AM: move Fila freight_load_board dump off everde_prod and write Juanita-format YTD xlsb to Load Board 2026."
   },
   @{
     Name = "Everde-Freight-DashboardEmail-Monday"
     Time = $FreightDashboardEmailTime
-    # Safety catch-up if 9:00 is skipped (DST/login race). Script no-ops if already emailed today.
-    CatchUpTime = "10:30"
+    CatchUpTime = "09:15"
     Script = "run-scheduled-freight-dashboard-email.ps1"
     Schedule = "Weekly"
     Day = "Monday"
-    Description = "Monday 9:00 AM (+ 10:30 catch-up): build Freight Dashboard from today's Juanita YTD xlsb, publish to Blob, email the team (.env.local recipients)."
-  },
+    Description = "Monday 7:45 AM (+ 9:15 catch-up): build Freight Dashboard from today Juanita YTD xlsb, publish to Blob, email the team by 9 (env.local recipients)."
+  }
 )
 
 # Preeminent license is manual (Cursor upload / Admin → License) — no scheduled task.

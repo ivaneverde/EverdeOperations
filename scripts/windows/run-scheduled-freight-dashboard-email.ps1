@@ -1,20 +1,21 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  Monday 9:00 AM: build the Freight Dashboard from today's Juanita YTD xlsb,
+  Monday ~7:45 AM: build the Freight Dashboard from today's Juanita YTD xlsb,
   publish it to Blob (portal + Teams), then email it. Subject: Freight Dashboard.
   Recipients: FREIGHT_DASHBOARD_EMAIL_TO / FREIGHT_DASHBOARD_EMAIL_CC in .env.local
   (default Ivan only). Sends only when today's Load Board xlsb exists, the kit build and
   source-integrity gate pass, the new week's ship dates are present, and the Blob publish succeeds.
 
 .DESCRIPTION
-  Waits up to -WaitMinutes for a Juanita YTD xlsb written TODAY (no last-week resend).
-  Sets FREIGHT_SHIP_CAP to last Friday. Runs the 30-step handoff kit with
-  --skip-fuel-check. Source-integrity STOP fails the job with no email.
-  This PC must be logged in (Outlook + Excel COM).
+  Target: convert at 7:00, kit start 7:45, email out by ~9:00. Waits up to -WaitMinutes
+  for a Juanita YTD xlsb written TODAY (no last-week resend). Sets FREIGHT_SHIP_CAP to
+  last Friday. Runs the 30-step handoff kit with --skip-fuel-check unless today's
+  workbook already exists (catch-up = verify + publish + email only). Source-integrity
+  STOP fails the job with no email. This PC must be logged in (Outlook + Excel COM).
 
-  Catch-up: daily Monday 12:00 / 2:30 freight jobs call this with -WaitMinutes 0
-  after a late Fila dump is converted.
+  Catch-up: Monday 9:15 task + daily freight jobs call this with -WaitMinutes 0
+  after a late Fila dump is converted. Never re-archives/rebuilds today's workbook.
 #>
 param(
   [switch]$Force,
@@ -121,13 +122,35 @@ try {
     if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
   }
 
+  $todayDashName = "Everde_Freight_Dashboard_{0}.xlsx" -f $today
+  $workbook = Join-Path $kit $todayDashName
+  $archivedToday = Join-Path $archDash $todayDashName
+
+  # If a prior catch-up archived today's finished build, put it back before we decide to rebuild.
+  if (-not (Test-Path -LiteralPath $workbook) -and (Test-Path -LiteralPath $archivedToday)) {
+    Copy-Item -LiteralPath $archivedToday -Destination $workbook -Force
+    Write-Host "Restored today's dashboard from archive (skip rebuild)." -ForegroundColor Cyan
+  }
+
+  # Also accept a WeeklyDrop copy of today's build (kit root may have been cleaned).
+  if (-not (Test-Path -LiteralPath $workbook) -and (Test-Path -LiteralPath $weeklyDrop)) {
+    $wdToday = Join-Path $weeklyDrop $todayDashName
+    if (Test-Path -LiteralPath $wdToday) {
+      Copy-Item -LiteralPath $wdToday -Destination $workbook -Force
+      Write-Host "Restored today's dashboard from WeeklyDrop (skip rebuild)." -ForegroundColor Cyan
+    }
+  }
+
   Get-ChildItem -LiteralPath $kit -Filter "Everde Freight Data YTD*.xlsb" -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -ne $src.FullName } |
+    Where-Object { $_.FullName -ne $src.FullName -and $_.Name -ne $src.Name } |
     ForEach-Object {
       Write-Host "Archiving prior YTD: $($_.Name)" -ForegroundColor Cyan
       Move-Item -LiteralPath $_.FullName -Destination (Join-Path $archData $_.Name) -Force
     }
+
+  # Never archive today's dashboard — that is what made 10:30 rebuild a finished 9am file.
   Get-ChildItem -LiteralPath $kit -Filter "Everde_Freight_Dashboard_*.xlsx" -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne $todayDashName } |
     ForEach-Object {
       Write-Host "Archiving prior dashboard: $($_.Name)" -ForegroundColor Cyan
       Move-Item -LiteralPath $_.FullName -Destination (Join-Path $archDash $_.Name) -Force
@@ -146,24 +169,28 @@ try {
   if (-not $env:PYTHONUTF8) { $env:PYTHONUTF8 = "1" }
   if (-not $env:PYTHONIOENCODING) { $env:PYTHONIOENCODING = "utf-8" }
 
-  $update = Join-Path $kit "_pipeline\update.py"
-  Write-Host "Running 30-step handoff kit..." -ForegroundColor Cyan
-  Push-Location $kit
-  try {
-    & $python $update --skip-fuel-check
-    if ($LASTEXITCODE -ne 0) {
-      $stop = Join-Path $kit "_pipeline\_quality_log\source_integrity_STOP.txt"
-      if (Test-Path -LiteralPath $stop) {
-        Write-Warning "Source-integrity gate STOPPED the pipeline. Not emailing."
-        Get-Content -LiteralPath $stop | Select-Object -First 40
+  $needKit = $Force -or -not (Test-Path -LiteralPath $workbook)
+  if (-not $needKit) {
+    Write-Host "Today's dashboard already built ($workbook). Skipping kit rebuild; verify + publish + email only." -ForegroundColor Cyan
+  } else {
+    $update = Join-Path $kit "_pipeline\update.py"
+    Write-Host "Running 30-step handoff kit..." -ForegroundColor Cyan
+    Push-Location $kit
+    try {
+      & $python $update --skip-fuel-check
+      if ($LASTEXITCODE -ne 0) {
+        $stop = Join-Path $kit "_pipeline\_quality_log\source_integrity_STOP.txt"
+        if (Test-Path -LiteralPath $stop) {
+          Write-Warning "Source-integrity gate STOPPED the pipeline. Not emailing."
+          Get-Content -LiteralPath $stop | Select-Object -First 40
+        }
+        throw "update.py exited $LASTEXITCODE"
       }
-      throw "update.py exited $LASTEXITCODE"
+    } finally {
+      Pop-Location
     }
-  } finally {
-    Pop-Location
   }
 
-  $workbook = Join-Path $kit ("Everde_Freight_Dashboard_{0}.xlsx" -f $today)
   if (-not (Test-Path -LiteralPath $workbook)) {
     $workbook = Get-ChildItem -LiteralPath $kit -Filter "Everde_Freight_Dashboard_*.xlsx" -File |
       Sort-Object LastWriteTime -Descending |
@@ -212,6 +239,21 @@ try {
     to          = $to
     cc          = $cc
     processedAt = (Get-Date).ToUniversalTime().ToString("o")
+  }
+  # Keep DailyCheck's freight.json in sync so Tue-Fri do not treat this YTD as "new"
+  # and kick the legacy DataDrops update.py rebuild.
+  try {
+    $wdDash = if (Test-Path -LiteralPath $weeklyDrop) {
+      Get-Item -LiteralPath (Join-Path $weeklyDrop (Split-Path $workbook -Leaf)) -ErrorAction SilentlyContinue
+    } else { $null }
+    if (-not $wdDash -and (Test-Path -LiteralPath $workbook)) { $wdDash = Get-Item -LiteralPath $workbook }
+    Set-PipelineState $RepoRoot "freight" @{
+      raw         = (Get-FileFingerprint $src)
+      dashboard   = (Get-FileFingerprint $wdDash)
+      processedAt = (Get-Date).ToUniversalTime().ToString("o")
+    }
+  } catch {
+    Write-Warning "Could not update freight.json after email: $_"
   }
   Write-Host "Freight Dashboard emailed to $to (subject Freight Dashboard)." -ForegroundColor Green
 } finally {

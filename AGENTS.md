@@ -75,6 +75,8 @@ Maps live in `src/lib/auth/viewRights.ts` and `teams-claude-bot/src/everde/viewR
 
 **Prior snapshot 9.0.2:** Teams WCRO spread-prep UX — `get_wcro_dashboard` compact payload includes `top_pools_by_market` + NN glossary; softer anti-deny prompts so bots lead with published pools instead of false “no pool data.”
 
+**Freight Monday (2026-11-30 lesson / 2026-12-01 policy):** Meredith quote-placeholder rates re-priced shipped Retail via `Est. Line Charges Sysdate` (~+$3.4M YTD). **Guards auto-correct** (`est_sysdate_overrides.csv`, auto-freeze shared movers to prior Est, raw-vs-raw + WARN logs) and **Monday email still sends** — do not hold the dashboard for Est WARN. Only true source-integrity STOP blocks. **When ops asks why YTD swung:** dig to rate-card cause + size split + fix (not only the column). See `.cursor/rules/freight-ytd-swing.mdc`.
+
 **Last session (2026-09-11):** Cut **v9.1.0**. Jonathan email **Updated retail files for the week** — WCRO **5.49 / 2026-09-10** staged + Blob published. Daily Gmail XXTT supply automation live. Teams prompt caching enabled (`CLAUDE_PROMPT_CACHING=0` to disable).
 
 **KAOWT hosted (EverdeKAOWT, 2026-11-02):** Production saving ON (KAOWT_SAVING=1); nightly Neon→Blob backups (kaowt/backups/, task `Everde-KAOWT-NightlyDbBackup` 2:15 AM); Mac mirror + `KAOWT_MAC_TOKEN` live. Waiting: Aaron TreeTown CNAME `kaowt.everde.com`; Jonathan side-by-side / AM rollout. Live URL: https://everde-kaowt.vercel.app .

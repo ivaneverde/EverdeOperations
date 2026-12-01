@@ -1,10 +1,11 @@
-"""Compose the weekly Freight Dashboard email body (key takeaways + action items).
+"""Compose the weekly Freight Dashboard email body (takeaways + quality health + actions).
 
 Every number is computed from this run's handoff-kit output
-(_pipeline/_work/master_clean.pkl, quality log, source-integrity gate), so the
+(_pipeline/_work/master_clean.pkl, quality log, Est Sysdate health), so the
 email always matches the attached workbook and the portal / Teams publish.
 
-Writes an HTML fragment for send-dashboard-email.ps1.
+Monday policy (Ivan 2026-12-01): run health checks and **report them in the email**,
+then send. Only a true source-integrity STOP (duplicate/bad source) blocks send.
 
 Usage:
     python compose_dashboard_email.py <kit_root> [out.html]
@@ -17,6 +18,7 @@ Env:
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -98,7 +100,112 @@ def _quality_diff(kit: Path) -> tuple[int, int] | None:
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def compose(kit: Path) -> tuple[list[str], list[str], str]:
+def _latest_raw_vs_raw(qlog: Path) -> Path | None:
+    cands = sorted(qlog.glob("raw_vs_raw_*.txt"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return cands[0] if cands else None
+
+
+def _health_checks(
+    kit: Path,
+    *,
+    cap: date,
+    start: date,
+    end: date,
+    wk: pd.DataFrame,
+    ship_max: date | None,
+) -> list[str]:
+    """Build Data quality / health lines for the email (send still proceeds)."""
+    health: list[str] = []
+    qlog = kit / "_pipeline" / "_quality_log"
+
+    if qlog.joinpath("source_integrity_STOP.txt").is_file():
+        health.append(
+            "Issue — the source file looks duplicated or badly formed. "
+            "Do not use these YTD numbers until we get a clean export."
+        )
+
+    # Week coverage (report, do not block send)
+    if wk.empty:
+        health.append(
+            f"Heads-up — no shipments in the week ending {_md(end)}. "
+            f"Confirm the Load Board was refreshed."
+        )
+    elif ship_max is not None:
+        min_needed = end - timedelta(days=2)
+        if ship_max < min_needed:
+            health.append(
+                f"Heads-up — data only runs through {ship_max.month}/{ship_max.day} "
+                f"(short week vs a normal Friday close)."
+            )
+        else:
+            health.append(
+                f"Ship dates look complete through {ship_max.month}/{ship_max.day}."
+            )
+
+    # Est Sysdate / rate refresh (plain language for Justin / Juanita / Jim)
+    health_json = qlog / "est_sysdate_health.json"
+    if health_json.is_file():
+        try:
+            h = json.loads(health_json.read_text(encoding="utf-8"))
+            db = float(h.get("delta_before") or 0)
+            da = float(h.get("delta_after") or 0)
+            frozen = int(h.get("auto_frozen") or 0)
+            disc = h.get("discover") or {}
+            appended = int(disc.get("appended") or 0)
+            manual = int(disc.get("needs_manual") or 0)
+            if abs(db) >= 500_000:
+                health.append(
+                    f"Heads-up — retail freight recovery estimates on already-shipped orders "
+                    f"moved {_money(db)} vs last week’s file (usually a rate-card refresh). "
+                    f"We auto-corrected where we could; remaining move after fixes {_money(da)}."
+                )
+                if frozen or appended:
+                    health.append(
+                        "Auto-fix applied prior-week estimates on the affected orders "
+                        "so this week’s YTD is not inflated by placeholder quote rates."
+                    )
+            else:
+                health.append(
+                    "Retail recovery estimates vs last week look stable "
+                    f"({_money(db)} net change on shared orders)."
+                )
+            if manual:
+                health.append(
+                    f"Heads-up — {manual} new order(s) hit lanes that use quote-placeholder "
+                    f"rates and have no prior estimate to fall back on. Flagged for follow-up; "
+                    f"Monday file still sent."
+                )
+        except Exception:
+            health.append("Heads-up — could not read this week’s recovery health summary.")
+    elif qlog.joinpath("est_sysdate_restatement_WARN.txt").is_file():
+        health.append(
+            "Heads-up — recovery estimates were restated vs last week; "
+            "auto-corrections should already be in this file."
+        )
+
+    q = _quality_diff(kit)
+    if q:
+        excl, reinc = q
+        if excl or reinc:
+            health.append(
+                f"Data cleanup — {excl} load(s) newly excluded, {reinc} brought back this run."
+            )
+            if excl >= 25:
+                health.append(
+                    f"Heads-up — {excl} loads newly excluded; worth a quick Data Quality look."
+                )
+        else:
+            health.append("Data cleanup — no loads newly excluded or brought back this run.")
+
+    if not any(
+        x.startswith(("Issue", "Heads-up")) for x in health
+    ):
+        health.append("No data-quality issues flagged for this send.")
+
+    return health
+
+
+def compose(kit: Path) -> tuple[list[str], list[str], list[str], str]:
     takeaways: list[str] = []
     actions: list[str] = []
 
@@ -115,6 +222,7 @@ def compose(kit: Path) -> tuple[list[str], list[str], str]:
     wk = df[(df["Ship Date"] >= start) & (df["Ship Date"] <= end)]
     prev = df[(df["Ship Date"] >= prev_start) & (df["Ship Date"] <= prev_end)]
     ytd = df[df["Ship Date"] <= end]
+    ship_max = df["Ship Date"].max()
 
     takeaways.append(
         f"Data runs through Friday {cap.month}/{cap.day}/{cap:%y}: {len(ytd):,} rows "
@@ -122,7 +230,9 @@ def compose(kit: Path) -> tuple[list[str], list[str], str]:
     )
 
     if wk.empty:
-        actions.append(f"No ship dates in the new week ({window}) — confirm Juanita's Load Board was refreshed.")
+        actions.append(
+            f"No ship dates in the new week ({window}) — confirm Juanita's Load Board was refreshed."
+        )
     else:
         types = _loads_by_type(wk)
         n_loads = sum(types.values())
@@ -152,7 +262,8 @@ def compose(kit: Path) -> tuple[list[str], list[str], str]:
         unc = _uncosted_internal(wk)
         if unc.sum():
             actions.append(
-                f"{_n_loads(int(unc.sum()))} in {window} {'has' if int(unc.sum()) == 1 else 'have'} no freight cost yet "
+                f"{_n_loads(int(unc.sum()))} in {window} "
+                f"{'has' if int(unc.sum()) == 1 else 'have'} no freight cost yet "
                 f"({_fmt_sites(unc)}). Week totals will move once costs post."
             )
 
@@ -172,58 +283,68 @@ def compose(kit: Path) -> tuple[list[str], list[str], str]:
                 f"({_fmt_sites(prev_unc)})."
             )
 
+    health = _health_checks(
+        kit, cap=cap, start=start, end=end, wk=wk, ship_max=ship_max
+    )
+
     q = _quality_diff(kit)
     if q:
         excl, reinc = q
-        takeaways.append(f"Quality filter: {excl} loads newly excluded, {reinc} re-included this run.")
-        if excl >= 25:
-            actions.append(
-                f"{excl} loads were newly excluded by the quality filter — spot-check the Data Quality tab."
-            )
+        takeaways.append(
+            f"Quality filter: {excl} loads newly excluded, {reinc} re-included this run."
+        )
 
-    stop = kit / "_pipeline" / "_quality_log" / "source_integrity_STOP.txt"
-    if stop.is_file():
-        actions.insert(0, "Source-integrity gate fired — do not treat this workbook as final. See source_integrity_STOP.txt.")
+    qlog = kit / "_pipeline" / "_quality_log"
+    if qlog.joinpath("source_integrity_STOP.txt").is_file():
+        actions.insert(
+            0,
+            "Source file failed the integrity check — wait for a clean export before using YTD.",
+        )
+    if qlog.joinpath("new_placeholder_orders_WARN.txt").is_file():
+        actions.append(
+            "A few new orders are on quote-placeholder lanes with no prior estimate — "
+            "we’ll update those once real rates are set."
+        )
 
     if not actions:
         actions.append("No open data issues this week.")
 
-    return takeaways[:7], actions[:5], window
+    return takeaways[:8], health[:10], actions[:8], window
 
 
 def verify_ready(kit: Path) -> list[str]:
-    """Reasons the build is not safe to email; empty list = ready."""
+    """Hard blockers only — health WARN/OK lines go in the email, not here."""
     problems: list[str] = []
-    stop = kit / "_pipeline" / "_quality_log" / "source_integrity_STOP.txt"
+    qlog = kit / "_pipeline" / "_quality_log"
+    stop = qlog / "source_integrity_STOP.txt"
     if stop.is_file():
         problems.append("source-integrity gate fired (source_integrity_STOP.txt)")
     pkl = kit / "_pipeline" / "_work" / "master_clean.pkl"
     if not pkl.is_file():
         return problems + ["master_clean.pkl missing (kit build did not finish)"]
-    df = pd.read_pickle(pkl)
-    ship = pd.to_datetime(df["Ship Date"]).dt.date
-    cap_env = (os.environ.get("FREIGHT_SHIP_CAP") or "").strip()
-    cap = date.fromisoformat(cap_env) if cap_env else ship.max()
-    start, end = _week_window(cap)
-    wk_rows = int(((ship >= start) & (ship <= end)).sum())
-    if wk_rows == 0:
-        problems.append(f"no ship dates in the new week {_md(start)}–{_md(end)} (Load Board not refreshed?)")
-    if ship.max() < end - timedelta(days=1):
-        problems.append(f"latest ship date {ship.max()} is before {end - timedelta(days=1)} (new week incomplete)")
     return problems
 
 
-def to_html(takeaways: list[str], actions: list[str], window: str) -> str:
+def to_html(
+    takeaways: list[str],
+    health: list[str],
+    actions: list[str],
+    window: str,
+) -> str:
+    del window  # kept for call-site compatibility / future subject lines
     intro = (
         os.environ.get("FREIGHT_DASHBOARD_EMAIL_INTRO")
         or "Attached has been updated and I got the below comments."
     ).strip()
     t = "\n".join(f"<li>{_esc(x)}</li>" for x in takeaways)
+    h = "\n".join(f"<li>{_esc(x)}</li>" for x in health)
     a = "\n".join(f"<li>{_esc(x)}</li>" for x in actions)
     return (
         f"<p>{_esc(intro)}</p>\n"
         "<p><b>Key takeaways</b></p>\n"
         f"<ul>\n{t}\n</ul>\n"
+        "<p><b>Data check</b></p>\n"
+        f"<ul>\n{h}\n</ul>\n"
         "<p><b>Action items</b></p>\n"
         f"<ul>\n{a}\n</ul>\n"
     )
@@ -241,10 +362,14 @@ def main() -> int:
         if not problems:
             print("READY")
         return 3 if problems else 0
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else kit / "_pipeline" / "_work" / "dashboard_email_body.html"
+    out = (
+        Path(sys.argv[2])
+        if len(sys.argv) > 2
+        else kit / "_pipeline" / "_work" / "dashboard_email_body.html"
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
-    takeaways, actions, window = compose(kit)
-    out.write_text(to_html(takeaways, actions, window), encoding="utf-8")
+    takeaways, health, actions, window = compose(kit)
+    out.write_text(to_html(takeaways, health, actions, window), encoding="utf-8")
     print(str(out))
     return 0
 
