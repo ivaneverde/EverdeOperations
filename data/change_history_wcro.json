@@ -1,15 +1,15 @@
 {
   "seeded_from": {
-    "refresh": "6.20",
-    "date": "2026-11-11",
-    "generated_at": "2026-11-12T03:33:18.649527+00:00",
-    "reports_root": "\\\\192.168.190.10\\Claude Sandbox\\DataDrops\\WCRO\\_HANDOFF_WCRO_6.20_2026-11-11\\reports",
-    "resolved_sets_root": "\\\\192.168.190.10\\Claude Sandbox\\DataDrops\\WCRO\\_HANDOFF_WCRO_6.20_2026-11-11\\reports"
+    "refresh": "6.25",
+    "date": "2026-12-01",
+    "generated_at": "2026-12-01T16:47:44.789104+00:00",
+    "reports_root": "\\\\192.168.190.10\\Claude Sandbox\\DataDrops\\WCRO\\_HANDOFF_WCRO_6.25_2026-12-01\\reports",
+    "resolved_sets_root": "\\\\192.168.190.10\\Claude Sandbox\\DataDrops\\WCRO\\_HANDOFF_WCRO_6.25_2026-12-01\\reports"
   },
   "entries": [
     {
-      "refresh": "6.20",
-      "date": "2026-11-11",
+      "refresh": "6.25",
+      "date": "2026-12-01",
       "source": "extractor seed",
       "notes": [
         "Mid-week data refresh 5.29 / 2026-08-06; version unchanged.",
