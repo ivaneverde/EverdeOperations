@@ -19,7 +19,6 @@ This document describes the **on-premises “agent” machine** that watches `Da
 | **4:00 AM** | `Everde-NurserySupply-GmailFetch` | Gmail (`XXTT_GMAIL_*`) → `DataDrops\Sales Inventory Availability\` | Fetch XXTT into DataDrops only (`XXTT_FORWARD_ENABLE=0`). Jonathan’s inventory email is Splash **Full Inventory Daily** (**3:00 AM CT** as of 2026-11-11; was 6:00), not sales inventory. |
 | **9:00 AM** | `Everde-NurserySupply-DailyCheck` | Same drop folder (fetch optional; forward off) | Supply pane HTML + Blob `nursery/latest/nursery_supply_data.json` + **git push** |
 
-**Preeminent license (manual):** No scheduled check / no drop folder. Attach the monthly PayPal receipt in Cursor chat and name the month (e.g. NOV2026); agent marks paid → Blob `license/preeminent_status.json`. Pay ~5th is fine; services only go offline after month-end with no proof when `PREEMINENT_LICENSE_ENFORCE=1`.
 | **11:00 AM Mon** | `Everde-WCRO-WeeklyCheck` | `DataDrops\WCRO\` (newest `_HANDOFF_WCRO_*\reports\`) | `data/wcro_data.json` → Blob `wcro/latest/wcro_data.json` |
 
 Each job **skips** if no new file since last success (state under `.everde-scheduler/`). A **12:00 PM** midday check plus a **2:30 PM** catch-up pick up files that land after the morning jobs (common for Brent/Armando dailies and Following Week YTD). Logs: `.everde-scheduler/logs/`.

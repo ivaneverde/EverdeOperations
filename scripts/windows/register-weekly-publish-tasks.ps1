@@ -123,7 +123,6 @@ $tasks = @(
   }
 )
 
-# Preeminent license is manual (Cursor upload / Admin → License) — no scheduled task.
 $settings = New-ScheduledTaskSettingsSet `
   -AllowStartIfOnBatteries `
   -DontStopIfGoingOnBatteries `
