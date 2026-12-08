@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Everde Growers — Inventory Metrics Week 48 Site Focus Summary",
-    "week": 48,
-    "reportDate": "2026-11-30",
+    "title": "Everde Growers — Inventory Metrics Week 49 Site Focus Summary",
+    "week": 49,
+    "reportDate": "2026-12-07",
     "intro": "Please review your site’s focus areas and reply with any questions or action plans.",
-    "sourceName": "Wk48_Site_Focus_Summary_Final.docx",
+    "sourceName": "Wk49_Site_Focus_Summary_Final.docx",
     "farmCount": 15,
     "regionCount": 3,
-    "alertCount": 2,
-    "extractedAt": "2026-11-30T21:30:13Z"
+    "alertCount": 1,
+    "extractedAt": "2026-12-08T20:00:17Z"
   },
   "regions": [
     {
@@ -19,18 +19,18 @@
           "market": "Oregon",
           "items": [
             {
-              "topic": "BO/CR",
-              "text": "Week 48 spiked to 13.78% — driven by a ~$17.5K Quality - Diseased/Insects credit on normal revenue (the backorder side was negligible). A real event, not a holiday ratio blip; needs review. YTD still near goal at 2.47%.",
-              "tone": "alert"
-            },
-            {
               "topic": "Photos",
-              "text": "79.4% current — 19.1% late (new-month reset). Clear the late photo queue.",
+              "text": "83.2% current, 14.2% late — recovering from the new-month reset; clear the remaining late queue.",
               "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "13.1% counted in Week 1 (goal 20%) — behind pace at 0.66.",
+              "text": "18.8% counted MTD through Week 2 (goal 40%) — behind pace at 0.47.",
+              "tone": "watch"
+            },
+            {
+              "topic": "BO/CR",
+              "text": "Week 49 quiet at 0.46%; YTD 2.42% vs. 2.06% goal still over. Monitor.",
               "tone": "watch"
             },
             {
@@ -45,18 +45,18 @@
           "market": "NOR CAL",
           "items": [
             {
+              "topic": "BO/CR",
+              "text": "Week 49 spiked to 28.19% — a real ~$10K event (a $7.6K Grade - Too Small backorder plus credits) on normal revenue, BRA’s largest BO/credit week in the run. YTD 5.03% vs. 4.55%. Needs review of the backorder.",
+              "tone": "alert"
+            },
+            {
               "topic": "Cycle Count",
-              "text": "25.4% counted in Week 1 (goal 20%) — well ahead of pace. Strong start.",
+              "text": "58.8% counted MTD through Week 2 (goal 40%) — well ahead of pace. Strong.",
               "tone": "ok"
             },
             {
-              "topic": "BO/CR",
-              "text": "Week 48 at 5.57%, but mostly a low-revenue effect — only ~$1.7K in backorders and credits on a light post-holiday revenue week. YTD 4.76% vs. 4.55% is the standing concern. Grade - Too Small driver; monitor.",
-              "tone": "watch"
-            },
-            {
               "topic": "Photos",
-              "text": "82.7% current, 16.8% late (new-month reset). Clear the backlog.",
+              "text": "84.4% current, 15.0% late (new-month recovery). Clear the backlog.",
               "tone": "watch"
             }
           ]
@@ -67,17 +67,17 @@
           "items": [
             {
               "topic": "Photos",
-              "text": "Crashed to 28.8% current — 65.4% late and 5.9% no photo, by far the worst in the system (new-month reset). Immediate attention needed.",
+              "text": "Still badly backlogged at 42.1% current — 52.3% late and 5.6% no photo. Recovering slowly from last week (28.8%), but remains by far the worst in the system; needs sustained attention.",
               "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "7.4% counted in Week 1 (goal 20%) — behind pace at 0.37.",
+              "text": "21.9% counted MTD through Week 2 (goal 40%) — behind pace at 0.55.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 1.99%; YTD 1.96% vs. 2.06% goal, under goal. No action needed.",
+              "text": "Week 49 at 1.13%; YTD 1.95% vs. 2.06% goal, under goal. No action needed.",
               "tone": "ok"
             }
           ]
@@ -92,18 +92,13 @@
           "market": "SO CAL",
           "items": [
             {
-              "topic": "BO/CR",
-              "text": "Week 48 reads 9.88%, but that is a low-revenue artifact — only ~$190 in credits against a tiny post-holiday revenue week ($1.9K). Negligible dollars; the real issue stays the YTD gap at 8.54% vs. 4.75%, still the largest in the system. Quality - Diseased/Insects driver; close out the root cause.",
-              "tone": "alert"
-            },
-            {
               "topic": "Cycle Count",
-              "text": "20.0% counted in Week 1 (goal 20%) — on pace.",
+              "text": "41.8% counted MTD through Week 2 (goal 40%) — on pace.",
               "tone": "watch"
             },
             {
-              "topic": "Inventory Accuracy",
-              "text": "0.42% — within goal but the highest this week; keep an eye on it.",
+              "topic": "BO/CR",
+              "text": "Week 49 quiet at 0.0%, but YTD 8.49% vs. 4.75% goal remains the largest gap in the system. Quality - Diseased/Insects is the driver; root cause still needs to be closed out.",
               "tone": "watch"
             }
           ]
@@ -114,18 +109,18 @@
           "items": [
             {
               "topic": "Ready Dates",
-              "text": "8.6% past ready date (42 items) — all PN holds. PN hold ready dates need to be reviewed and updated.",
+              "text": "7.5% past ready date (36 items) — all PN holds. PN hold ready dates need to be reviewed and updated.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 quiet at 0.0%, but YTD 5.43% vs. 3.25% goal remains over. Grade - No Bud/Bloom driver; keep working YTD back in line.",
+              "text": "Week 49 quiet at 1.53%, but YTD 5.41% vs. 3.25% goal remains over. Grade - No Bud/Bloom driver; keep working YTD back in line.",
               "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "27.9% counted in Week 1 (goal 20%) — well ahead of pace.",
-              "tone": "ok"
+              "text": "40.8% counted MTD through Week 2 (goal 40%) — on pace.",
+              "tone": "watch"
             }
           ]
         },
@@ -134,19 +129,19 @@
           "market": "SO CAL",
           "items": [
             {
-              "topic": "Cycle Count",
-              "text": "59.9% counted in Week 1 (goal 20%) — far ahead of pace (3.0), best start in the system.",
-              "tone": "watch"
-            },
-            {
-              "topic": "Photos",
-              "text": "87.9% current, 9.5% late (new-month reset). Clear the late queue.",
-              "tone": "watch"
-            },
-            {
               "topic": "BO/CR",
-              "text": "Week 48 quiet at 1.67%, but YTD 2.82% vs. 2.35% goal remains over. Grade - No Bud/Bloom driver; monitor.",
+              "text": "Week 49 at 3.91% — above the 2.35% goal (over goal several weeks running). YTD 2.83% vs. 2.35%. Grade - No Bud/Bloom driver; monitor.",
               "tone": "watch"
+            },
+            {
+              "topic": "Cycle Count",
+              "text": "81.5% counted MTD through Week 2 — far ahead of pace, best in the system.",
+              "tone": "watch"
+            },
+            {
+              "topic": "Inventory Accuracy",
+              "text": "On goal (0.04% ABS VAR).",
+              "tone": "ok"
             }
           ]
         },
@@ -156,17 +151,17 @@
           "items": [
             {
               "topic": "Ready Dates",
-              "text": "10.3% past ready date (51 items) — 86% PN holds; 7 non-PN items (mostly 3 SN-grade) need follow-up. Review and update PN hold dates.",
+              "text": "9.0% past ready date (47 items) — 85% PN holds; 7 non-PN items (mostly 3 SN-grade) need follow-up. Review and update PN hold dates.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 3.06% — under goal this week. YTD 4.12% vs. 4.05%. Grade - Too Small driver; monitor.",
+              "text": "Week 49 at 2.15% — under goal this week. YTD 4.10% vs. 4.05%. Grade - Too Small driver; monitor.",
               "tone": "ok"
             },
             {
               "topic": "Cycle Count",
-              "text": "17.2% counted in Week 1 (goal 20%) — slightly behind pace at 0.86.",
+              "text": "42.9% counted MTD through Week 2 — ahead of pace.",
               "tone": "watch"
             }
           ]
@@ -177,13 +172,13 @@
           "items": [
             {
               "topic": "BO/CR",
-              "text": "Week 48 back to 1.93% — under goal, settled after the last two weeks’ large credits. YTD remains over at 5.17% vs. 4.05%. Quality - Diseased/Insects credit driver; keep working YTD back in line.",
-              "tone": "ok"
+              "text": "Week 49 at 3.42% — under the 4.05% goal this week. YTD 5.14% vs. 4.05% still over. Quality - Diseased/Insects credit driver; keep working YTD back in line.",
+              "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "15.7% counted in Week 1 (goal 20%) — slightly behind pace at 0.79.",
-              "tone": "watch"
+              "text": "71.1% counted MTD through Week 2 — well ahead of pace.",
+              "tone": "ok"
             },
             {
               "topic": "Inventory Accuracy",
@@ -198,12 +193,12 @@
           "items": [
             {
               "topic": "Cycle Count",
-              "text": "0.4% counted in Week 1 (goal 20%) — pacing 0.02, essentially nothing counted. Needs to begin counting.",
+              "text": "0.8% counted MTD through Week 2 (goal 40%) — pacing 0.02, essentially nothing counted two weeks into December. Needs to begin counting.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 quiet at 0.0%, but YTD 4.19% vs. 3.20% goal remains over. Quality - GWSS Cancellation driver; monitor.",
+              "text": "Week 49 quiet at 0.0%, but YTD 4.18% vs. 3.20% goal remains over. Quality - GWSS Cancellation driver; monitor.",
               "tone": "watch"
             }
           ]
@@ -213,23 +208,18 @@
           "market": "SO CAL",
           "items": [
             {
-              "topic": "BO/CR",
-              "text": "Week 48 at 8.41% — about $5.4K in backorders and credits, amplified by a light post-holiday revenue week. YTD 3.85%, still under goal. Grade - Too Small driver; monitor.",
-              "tone": "ok"
-            },
-            {
-              "topic": "Photos",
-              "text": "82.4% current, 15.0% late (new-month reset). Clear the backlog.",
-              "tone": "watch"
-            },
-            {
               "topic": "Ready Dates",
-              "text": "7.6% past ready date (78 items) — 97% PN holds. PN hold date review needed.",
+              "text": "7.4% past ready date (78 items) — all PN holds. PN hold date review needed.",
               "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "29.0% counted in Week 1 (goal 20%) — well ahead of pace.",
+              "text": "66.5% counted MTD through Week 2 — well ahead of pace.",
+              "tone": "ok"
+            },
+            {
+              "topic": "BO/CR",
+              "text": "Week 49 at 3.25%; YTD 3.83% vs. 4.55% goal, under goal. No action needed.",
               "tone": "ok"
             }
           ]
@@ -245,12 +235,12 @@
           "items": [
             {
               "topic": "Cycle Count",
-              "text": "6.4% counted in Week 1 (goal 20%) — behind pace at 0.32.",
+              "text": "11.9% counted MTD through Week 2 (goal 40%) — behind pace at 0.30.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 2.39%; YTD 1.74% vs. 2.80% goal, under goal. No action needed.",
+              "text": "Week 49 at 0.15%; YTD 1.73% vs. 2.80% goal, under goal. No action needed.",
               "tone": "ok"
             },
             {
@@ -265,23 +255,18 @@
           "market": "TX",
           "items": [
             {
-              "topic": "Ready Dates",
-              "text": "5.8% past ready date (107 items) — 63% PN holds; notably 40 non-PN items (mostly 24 SN-grade) are past ready date and need independent follow-up.",
-              "tone": "watch"
-            },
-            {
               "topic": "Cycle Count",
-              "text": "23.1% counted in Week 1 (goal 20%) — ahead of pace.",
-              "tone": "watch"
+              "text": "52.4% counted MTD through Week 2 (goal 40%) — well ahead of pace; MCR holding its improved counting.",
+              "tone": "ok"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 0.40%; YTD 3.14% vs. 2.55% goal still over. Quality - Environmental Damage driver; monitor.",
+              "text": "Week 49 at 0.0%; YTD 3.14% vs. 2.55% goal still over. Quality - Environmental Damage driver; monitor.",
               "tone": "watch"
             },
             {
               "topic": "Inventory Accuracy",
-              "text": "On goal (0.0% ABS VAR).",
+              "text": "On goal (0.02% ABS VAR).",
               "tone": "ok"
             }
           ]
@@ -292,22 +277,22 @@
           "items": [
             {
               "topic": "Photos",
-              "text": "Crashed to 52.2% current — 46.5% late photo (new-month reset). Immediate attention needed.",
+              "text": "65.9% current — 31.9% late (recovering slowly from the new-month reset). Keep clearing the backlog.",
               "tone": "watch"
             },
             {
               "topic": "Cycle Count",
-              "text": "9.7% counted in Week 1 (goal 20%) — behind pace at 0.48.",
+              "text": "31.6% counted MTD through Week 2 (goal 40%) — behind pace at 0.79, though an improvement over recent months.",
               "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 3.11% — above the 1.90% goal; YTD 2.42% vs. 1.90%. Quality - Diseased/Insects driver; monitor.",
+              "text": "Week 49 at 8.62% — above the 1.90% goal, about $2K in backorders and credits (Quality - Diseased/Insects). YTD 2.45% vs. 1.90%. Monitor.",
               "tone": "watch"
             },
             {
               "topic": "Ready Dates",
-              "text": "9.4% past ready date (96 items) — 96% PN holds. PN date review needed.",
+              "text": "9.0% past ready date (90 items) — 94% PN holds. PN date review needed.",
               "tone": "watch"
             }
           ]
@@ -318,7 +303,7 @@
           "items": [
             {
               "topic": "Cycle Count",
-              "text": "0.4% counted in Week 1 (goal 20%) — pacing 0.02, essentially nothing counted. Needs to begin counting.",
+              "text": "21.6% counted MTD through Week 2 (goal 40%) — behind pace at 0.54.",
               "tone": "watch"
             },
             {
@@ -328,7 +313,7 @@
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 0.0% — no action needed.",
+              "text": "Week 49 at 0.0% — no action needed.",
               "tone": "ok"
             }
           ]
@@ -339,13 +324,13 @@
           "items": [
             {
               "topic": "Cycle Count",
-              "text": "0.0% counted in Week 1 (goal 20%) — nothing counted to start December, a step back after the strong Sept–Nov turnaround. Needs to get going.",
-              "tone": "ok"
+              "text": "1.9% counted MTD through Week 2 (goal 40%) — pacing 0.05, still essentially not counting two weeks into December, extending last week’s stall.",
+              "tone": "watch"
             },
             {
               "topic": "BO/CR",
-              "text": "Week 48 at 0.0%; YTD 1.18% vs. 2.15% goal, under goal. No action needed.",
-              "tone": "ok"
+              "text": "Week 49 at 11.42%, but on small dollars — about $1.9K in backorders against a light revenue week. YTD still under at 1.28%. Monitor.",
+              "tone": "watch"
             },
             {
               "topic": "Inventory Accuracy",
