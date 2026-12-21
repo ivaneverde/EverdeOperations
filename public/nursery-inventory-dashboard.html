@@ -288,13 +288,13 @@
 
   <header class="section">
     <h1>Supply Inventory &amp; Opportunity</h1>
-    <p class="sub">$156.3M revenue potential · 14 farms · 5,879 line items (Dec 18, 2026 snapshot). Saleable inventory, demand-window vs ready-date alignment, grade mix, and action lists from the weekly price list.</p>
+    <p class="sub">$155.8M revenue potential · 14 farms · 5,865 line items (Dec 21, 2026 snapshot). Saleable inventory, demand-window vs ready-date alignment, grade mix, and action lists from the weekly price list.</p>
   </header>
 
       <section class="grid grid-5">
-    <div class="stat info"><div class="v">$156.3M</div><div class="l">Revenue potential</div></div>
-    <div class="stat"><div class="v">3,433,860</div><div class="l">Saleable units</div></div>
-    <div class="stat"><div class="v">5,879</div><div class="l">SKUs · 1,396 products</div></div>
+    <div class="stat info"><div class="v">$155.8M</div><div class="l">Revenue potential</div></div>
+    <div class="stat"><div class="v">3,630,290</div><div class="l">Saleable units</div></div>
+    <div class="stat"><div class="v">5,865</div><div class="l">SKUs · 1,397 products</div></div>
     <div class="stat"><div class="v">14</div><div class="l">Farms · 5 regions</div></div>
     <div class="stat warning"><div class="v">$3.4M</div><div class="l">Aging stock value</div></div>
   </section>
@@ -302,9 +302,9 @@
   <section class="section grid" style="gap: 12px;">
     <div class="callout info">
       <div class="t">Supply snapshot: <em>units · value · timing risk</em></div>
-      <strong>Units:</strong> 3,433,860 saleable across 14 farms (1,396 botanical products).
-      <strong>Value:</strong> $156.3M revenue potential at list price.
-      <strong>Timing:</strong> $3.4M aging (399 rows) · 350,799 units ready late vs demand windows.
+      <strong>Units:</strong> 3,630,290 saleable across 14 farms (1,397 botanical products).
+      <strong>Value:</strong> $155.8M revenue potential at list price.
+      <strong>Timing:</strong> $3.4M aging (390 rows) · 343,541 units ready late vs demand windows.
     </div>
   </section>
 
@@ -334,7 +334,7 @@
       <div>
         <h3>Revenue potential by region</h3>
         <div class="chart-box h-260"><canvas id="chart-regions"></canvas></div>
-        <p class="small" style="margin-top: 8px;">Texas (GFL + MCR) holds $90.4M of revenue potential. SoCal has 6 farms in this extract.</p>
+        <p class="small" style="margin-top: 8px;">Texas (GFL + MCR) holds $87.7M of revenue potential. SoCal has 6 farms in this extract.</p>
       </div>
     </div>
   </section>
@@ -343,7 +343,7 @@
 
   <section class="section">
     <h2>Plant grade mix</h2>
-    <p class="sub">Grade A is the premium saleable tier; SS (small/seedling) is propagation stock; GS, B, C are graded but lower spec. Across the network, <strong>32.8%</strong> of saleable units are grade A and <strong>54.8%</strong> are SS.</p>
+    <p class="sub">Grade A is the premium saleable tier; SS (small/seedling) is propagation stock; GS, B, C are graded but lower spec. Across the network, <strong>30.8%</strong> of saleable units are grade A and <strong>57.1%</strong> are SS.</p>
     <div class="grid grid-2" style="margin-top: 12px;">
       <div>
         <h3>Overall grade share</h3>
@@ -568,6 +568,8 @@
 
   
 
+  
+
   <section class="section">
     <h2>Where to focus next</h2>
     <div class="grid grid-2" style="margin-top: 12px;">
@@ -585,21 +587,21 @@
       </div>
       <div class="card">
         <div class="head"><span>Move $3.4M of aging stock</span><span class="pill danger">Promote / discount</span></div>
-        <div class="body">399 rows have ready dates in the past with stock still on hand. BNL's MAGNOLIA, LITTLE GEM #095 alone is $116K of aging value.</div>
+        <div class="body">390 rows have ready dates in the past with stock still on hand. BNL's MAGNOLIA, LITTLE GEM #095 alone is $116K of aging value.</div>
       </div>
       <div class="card">
         <div class="head"><span>Replenish high-value shortages</span><span class="pill danger">Replenish</span></div>
-        <div class="body">1071+ items priced ≥ $25 each have fewer than 25 saleable units against active demand windows — revenue-blockers for high-spec lines.</div>
+        <div class="body">1054+ items priced ≥ $25 each have fewer than 25 saleable units against active demand windows — revenue-blockers for high-spec lines.</div>
       </div>
       <div class="card">
-        <div class="head"><span>Reconcile 9 oversold rows</span><span class="pill danger">As of 2026-12-18</span></div>
-        <div class="body">Negative saleable counts mean over-allocation — 273 units committed beyond stock on hand (source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69114925_1.xls</code>). Review the largest exposures in the Over-committed tab.</div>
+        <div class="head"><span>Reconcile 31 oversold rows</span><span class="pill danger">As of 2026-12-21</span></div>
+        <div class="body">Negative saleable counts mean over-allocation — 509 units committed beyond stock on hand (source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69141772_1.xls</code>). Review the largest exposures in the Over-committed tab.</div>
       </div>
     </div>
   </section>
 
   <footer class="section">
-    <p class="small">Source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69114925_1.xls</code> · 5,879 rows × 27 columns · parsed 2026-12-18. Aging cutoff: ready date before parse date. Late = ready date after demand window's last day. Consumption % = max(0, graded − saleable) / graded.</p>
+    <p class="small">Source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69141772_1.xls</code> · 5,865 rows × 27 columns · parsed 2026-12-21. Aging cutoff: ready date before parse date. Late = ready date after demand window's last day. Consumption % = max(0, graded − saleable) / graded.</p>
     <p class="small muted">To enable real "what's selling" rather than supply health, attach a sales/orders export with shipped quantities and dates.</p>
   </footer>
 
@@ -751,81 +753,81 @@
 <script>
 const DATA = {
   "meta": {
-    "sourceName": "XXTT_INV_QA_LANDSCAPE_INV_PL_69114925_1.xls",
-    "reportDate": "2026-12-18",
-    "rowCount": 5879,
+    "sourceName": "XXTT_INV_QA_LANDSCAPE_INV_PL_69141772_1.xls",
+    "reportDate": "2026-12-21",
+    "rowCount": 5865,
     "columnCount": 27,
-    "skuCount": 5879,
-    "productCount": 1396,
+    "skuCount": 5865,
+    "productCount": 1397,
     "farmCount": 14,
     "regionCount": 5,
-    "totalSaleable": 3433860,
-    "totalGraded": 2496852,
-    "totalConsumed": 367497,
-    "totalRevenuePot": 156266108.88,
-    "agingValue": 3413718.75,
-    "agingRowCount": 399,
-    "lateQty": 350799,
-    "shortageCount": 1071,
-    "oversoldRowCount": 9,
-    "oversoldUnits": 273
+    "totalSaleable": 3630290,
+    "totalGraded": 2596821,
+    "totalConsumed": 376729,
+    "totalRevenuePot": 155772952.48,
+    "agingValue": 3368234.1,
+    "agingRowCount": 390,
+    "lateQty": 343541,
+    "shortageCount": 1054,
+    "oversoldRowCount": 31,
+    "oversoldUnits": 509
   },
   "farmConsumption": {
     "WIN": {
       "region": "NOCAL",
-      "saleable": 959089,
-      "graded": 630311,
-      "consumed": 54213,
-      "consumptionPct": 8.6,
-      "revenuePot": 11200093.41,
+      "saleable": 953896,
+      "graded": 627279,
+      "consumed": 54475,
+      "consumptionPct": 8.7,
+      "revenuePot": 11141298.21,
       "shortages": 72,
-      "zeroStock": 104,
-      "gradeAPct": 16.6,
+      "zeroStock": 105,
+      "gradeAPct": 16.5,
       "gradeSSPct": 78.3
     },
     "MIR": {
       "region": "SOCAL",
-      "saleable": 239819,
-      "graded": 228233,
-      "consumed": 12681,
-      "consumptionPct": 5.6,
-      "revenuePot": 4182505.7,
+      "saleable": 249609,
+      "graded": 235847,
+      "consumed": 13838,
+      "consumptionPct": 5.9,
+      "revenuePot": 4340442.15,
       "shortages": 25,
       "zeroStock": 11,
-      "gradeAPct": 11.2,
-      "gradeSSPct": 53.2
+      "gradeAPct": 13.7,
+      "gradeSSPct": 52.5
     },
     "STE": {
       "region": "SOCAL",
-      "saleable": 566000,
-      "graded": 464799,
-      "consumed": 30739,
-      "consumptionPct": 6.6,
-      "revenuePot": 7821616.81,
+      "saleable": 569468,
+      "graded": 476476,
+      "consumed": 39066,
+      "consumptionPct": 8.2,
+      "revenuePot": 7853387.91,
       "shortages": 79,
-      "zeroStock": 22,
+      "zeroStock": 20,
       "gradeAPct": 4.9,
-      "gradeSSPct": 81.9
+      "gradeSSPct": 81.3
     },
     "GFL": {
       "region": "TX",
-      "saleable": 398640,
-      "graded": 227257,
-      "consumed": 88284,
-      "consumptionPct": 38.8,
-      "revenuePot": 72202739.95,
-      "shortages": 166,
-      "zeroStock": 134,
-      "gradeAPct": 80.8,
-      "gradeSSPct": 3.9
+      "saleable": 389527,
+      "graded": 227846,
+      "consumed": 89427,
+      "consumptionPct": 39.2,
+      "revenuePot": 69479349.15,
+      "shortages": 151,
+      "zeroStock": 137,
+      "gradeAPct": 80.6,
+      "gradeSSPct": 3.7
     },
     "FOR": {
       "region": "OR",
-      "saleable": 282602,
+      "saleable": 282814,
       "graded": 157960,
       "consumed": 9592,
       "consumptionPct": 6.1,
-      "revenuePot": 8043308.37,
+      "revenuePot": 8047972.37,
       "shortages": 52,
       "zeroStock": 5,
       "gradeAPct": 97.6,
@@ -833,35 +835,35 @@ const DATA = {
     },
     "HUN": {
       "region": "SOCAL",
-      "saleable": 61908,
-      "graded": 65726,
-      "consumed": 10228,
-      "consumptionPct": 15.6,
-      "revenuePot": 762827.1,
+      "saleable": 64011,
+      "graded": 66660,
+      "consumed": 11214,
+      "consumptionPct": 16.8,
+      "revenuePot": 817766.5,
       "shortages": 8,
-      "zeroStock": 20,
-      "gradeAPct": 3.4,
-      "gradeSSPct": 36.3
+      "zeroStock": 21,
+      "gradeAPct": 3.5,
+      "gradeSSPct": 39.1
     },
     "ESC": {
       "region": "SOCAL",
-      "saleable": 33958,
-      "graded": 34260,
-      "consumed": 302,
-      "consumptionPct": 0.9,
-      "revenuePot": 186224.35,
+      "saleable": 33408,
+      "graded": 34129,
+      "consumed": 721,
+      "consumptionPct": 2.1,
+      "revenuePot": 176224.6,
       "shortages": 1,
       "zeroStock": 2,
       "gradeAPct": 6.8,
-      "gradeSSPct": 89.1
+      "gradeSSPct": 89
     },
     "BNL": {
       "region": "FL",
-      "saleable": 165667,
-      "graded": 147389,
-      "consumed": 37233,
+      "saleable": 165546,
+      "graded": 147359,
+      "consumed": 37334,
       "consumptionPct": 25.3,
-      "revenuePot": 11435864,
+      "revenuePot": 11442639.65,
       "shortages": 32,
       "zeroStock": 21,
       "gradeAPct": 92.1,
@@ -869,47 +871,47 @@ const DATA = {
     },
     "BRA": {
       "region": "NOCAL",
-      "saleable": 16245,
-      "graded": 13933,
-      "consumed": 893,
-      "consumptionPct": 6.4,
-      "revenuePot": 1835750.85,
+      "saleable": 16120,
+      "graded": 13821,
+      "consumed": 873,
+      "consumptionPct": 6.3,
+      "revenuePot": 1822270.85,
       "shortages": 67,
       "zeroStock": 8,
       "gradeAPct": 7.6,
-      "gradeSSPct": 80.2
+      "gradeSSPct": 80.1
     },
     "PAU": {
       "region": "SOCAL",
-      "saleable": 168896,
-      "graded": 158128,
-      "consumed": 5407,
-      "consumptionPct": 3.4,
-      "revenuePot": 4004823,
+      "saleable": 198614,
+      "graded": 173794,
+      "consumed": 7186,
+      "consumptionPct": 4.1,
+      "revenuePot": 4778533.75,
       "shortages": 17,
       "zeroStock": 12,
-      "gradeAPct": 6.7,
-      "gradeSSPct": 63.5
+      "gradeAPct": 5.6,
+      "gradeSSPct": 68.8
     },
     "FAL": {
       "region": "SOCAL",
-      "saleable": 314902,
-      "graded": 296505,
-      "consumed": 91986,
-      "consumptionPct": 31,
-      "revenuePot": 5191332.94,
+      "saleable": 481318,
+      "graded": 371601,
+      "consumed": 95221,
+      "consumptionPct": 25.6,
+      "revenuePot": 6506527.94,
       "shortages": 11,
-      "zeroStock": 64,
-      "gradeAPct": 6.3,
-      "gradeSSPct": 84.4
+      "zeroStock": 59,
+      "gradeAPct": 2.9,
+      "gradeSSPct": 89
     },
     "OAS": {
       "region": "FL",
-      "saleable": 68211,
-      "graded": 19584,
+      "saleable": 68152,
+      "graded": 19555,
       "consumed": 0,
       "consumptionPct": 0,
-      "revenuePot": 11170311.25,
+      "revenuePot": 11152536.25,
       "shortages": 296,
       "zeroStock": 0,
       "gradeAPct": 86.1,
@@ -917,105 +919,105 @@ const DATA = {
     },
     "MCR": {
       "region": "TX",
-      "saleable": 157451,
-      "graded": 28473,
-      "consumed": 2117,
+      "saleable": 157423,
+      "graded": 28437,
+      "consumed": 2109,
       "consumptionPct": 7.4,
-      "revenuePot": 18219149.15,
-      "shortages": 244,
-      "zeroStock": 38,
+      "revenuePot": 18206269.15,
+      "shortages": 242,
+      "zeroStock": 40,
       "gradeAPct": 42,
       "gradeSSPct": 49.8
     },
     "HOM": {
       "region": "FL",
-      "saleable": 472,
-      "graded": 24294,
-      "consumed": 23822,
-      "consumptionPct": 98.1,
-      "revenuePot": 9562,
+      "saleable": 384,
+      "graded": 16057,
+      "consumed": 15673,
+      "consumptionPct": 97.6,
+      "revenuePot": 7734,
       "shortages": 1,
-      "zeroStock": 44,
+      "zeroStock": 41,
       "gradeAPct": 100,
       "gradeSSPct": 0
     }
   },
   "regions": {
     "NOCAL": {
-      "saleable": 975334,
-      "revenuePot": 13035844.26
+      "saleable": 970016,
+      "revenuePot": 12963569.06
     },
     "SOCAL": {
-      "saleable": 1385483,
-      "revenuePot": 22149329.9
+      "saleable": 1596428,
+      "revenuePot": 24472882.85
     },
     "TX": {
-      "saleable": 556091,
-      "revenuePot": 90421889.1
+      "saleable": 546950,
+      "revenuePot": 87685618.3
     },
     "OR": {
-      "saleable": 282602,
-      "revenuePot": 8043308.37
+      "saleable": 282814,
+      "revenuePot": 8047972.37
     },
     "FL": {
-      "saleable": 234350,
-      "revenuePot": 22615737.25
+      "saleable": 234082,
+      "revenuePot": 22602909.9
     }
   },
   "grades": {
     "SS": {
-      "saleable": 1880321
+      "saleable": 2071983
     },
     "C": {
-      "saleable": 174272
+      "saleable": 180224
     },
     "A": {
-      "saleable": 1125924
+      "saleable": 1118776
     },
     "B": {
-      "saleable": 53608
+      "saleable": 53564
     },
     "GS": {
-      "saleable": 200008
+      "saleable": 206252
     }
   },
   "categories": {
-    "SHRUB EVERGREEN": 1545749,
-    "TREE EVERGREEN": 406364,
-    "TREE DECIDUOUS": 100958,
-    "GRASS-LIKE": 283112,
-    "SUCCULENT/CACTUS": 114224,
-    "PERENNIAL": 230926,
-    "EDIBLE": 87342,
-    "CONIFER": 128979,
-    "AZALEA/RHODODENDRON": 38120,
-    "SHRUB DECIDUOUS": 76495,
-    "VINE": 249594,
-    "PALM": 74880,
-    "FERN": 14348,
-    "ROSE": 83042
+    "SHRUB EVERGREEN": 1716271,
+    "TREE EVERGREEN": 397372,
+    "TREE DECIDUOUS": 100816,
+    "GRASS-LIKE": 282112,
+    "SUCCULENT/CACTUS": 114321,
+    "PERENNIAL": 235046,
+    "EDIBLE": 85881,
+    "CONIFER": 129111,
+    "AZALEA/RHODODENDRON": 37927,
+    "SHRUB DECIDUOUS": 77442,
+    "VINE": 282281,
+    "PALM": 74761,
+    "FERN": 14032,
+    "ROSE": 83426
   },
   "readyByMonth": {
-    "2027-04": 669812,
-    "2026-12": 128606,
-    "2027-03": 684243,
-    "2026-03": 4388,
-    "2027-01": 151471,
-    "2027-05": 303685,
-    "2027-06": 93972,
-    "2027-07": 35403,
-    "2027-02": 254737,
-    "2027-12": 4866,
-    "2026-11": 20564,
+    "2027-04": 743877,
+    "2026-12": 126764,
+    "2027-03": 810158,
+    "2026-03": 4294,
+    "2027-01": 151346,
+    "2027-05": 308633,
+    "2027-06": 95688,
+    "2027-07": 35696,
+    "2027-02": 252121,
+    "2027-12": 5176,
+    "2026-11": 20384,
     "2026-04": 363,
     "2026-05": 283,
     "2027-10": 1814,
     "2026-09": 1284,
     "2026-10": 10744,
-    "2026-07": 1321,
-    "2028-04": 11915,
+    "2026-07": 1314,
+    "2028-04": 11415,
     "2027-09": 862,
-    "2027-08": 13115,
+    "2027-08": 13075,
     "2028-07": 1390,
     "2026-02": 659,
     "2025-08": 5,
@@ -1031,82 +1033,82 @@ const DATA = {
   },
   "farmGradeMatrix": {
     "WIN": {
-      "SS": 750727,
-      "A": 158749,
-      "GS": 29848,
-      "B": 17592,
+      "SS": 746693,
+      "A": 157719,
+      "GS": 29833,
+      "B": 17478,
       "C": 2332
     },
     "MIR": {
-      "C": 33733,
-      "SS": 127673,
-      "A": 26897,
-      "B": 12158,
-      "GS": 39358
+      "C": 33175,
+      "SS": 131101,
+      "A": 34306,
+      "B": 11962,
+      "GS": 39065
     },
     "STE": {
-      "SS": 463821,
-      "C": 33272,
-      "A": 27692,
-      "B": 12537,
-      "GS": 28678
+      "SS": 462939,
+      "C": 33268,
+      "A": 28075,
+      "B": 13141,
+      "GS": 32054
     },
     "GFL": {
-      "A": 322011,
-      "SS": 15395,
-      "C": 33045,
+      "A": 314110,
+      "C": 32949,
+      "SS": 14315,
       "GS": 28228
     },
     "FOR": {
-      "A": 275740,
+      "A": 275952,
       "C": 3398,
       "SS": 17,
       "B": 3201,
       "GS": 280
     },
     "HUN": {
-      "C": 10880,
-      "SS": 22476,
-      "GS": 25462,
-      "B": 972,
-      "A": 2159
+      "C": 10851,
+      "SS": 25021,
+      "GS": 25012,
+      "B": 907,
+      "A": 2300
     },
     "ESC": {
-      "SS": 30262,
+      "SS": 29747,
       "B": 181,
-      "A": 2299,
+      "A": 2264,
       "C": 1216
     },
     "BNL": {
-      "A": 152650,
-      "SS": 5535,
-      "C": 7064,
-      "B": 418
+      "A": 152512,
+      "SS": 5525,
+      "C": 7099,
+      "B": 410
     },
     "BRA": {
-      "SS": 13023,
-      "A": 1230,
-      "GS": 1786,
-      "C": 171,
+      "SS": 12913,
+      "A": 1223,
+      "GS": 1782,
+      "C": 167,
       "B": 35
     },
     "PAU": {
-      "SS": 107167,
-      "B": 4566,
-      "C": 9462,
-      "A": 11363,
-      "GS": 36338
+      "SS": 136598,
+      "A": 11058,
+      "B": 4019,
+      "C": 9422,
+      "GS": 37533
     },
     "FAL": {
-      "SS": 265647,
-      "C": 22177,
-      "GS": 5313,
-      "A": 19839,
-      "B": 1926
+      "SS": 428536,
+      "C": 28827,
+      "GS": 7748,
+      "A": 14095,
+      "B": 2208
     },
     "OAS": {
-      "A": 58746,
-      "C": 9228,
+      "A": 58689,
+      "C": 9226,
       "B": 22,
       "SS": 203,
       "GS": 12
@@ -1114,34 +1116,34 @@ const DATA = {
     "MCR": {
       "C": 8294,
       "SS": 78375,
-      "A": 66077,
-      "GS": 4705
+      "GS": 4705,
+      "A": 66049
     },
     "HOM": {
-      "A": 472
+      "A": 424
     }
   },
   "demandReadyMatch": {
     "2027 HALF 1": {
-      "totalSaleable": 2219661,
-      "readyOnTime": 1862693,
-      "readyEarly": 21182,
-      "readyLate": 52149,
-      "noReadyDate": 283637
+      "totalSaleable": 2429192,
+      "readyOnTime": 2073917,
+      "readyEarly": 19769,
+      "readyLate": 52252,
+      "noReadyDate": 283254
     },
     "2026 HALF 2": {
-      "totalSaleable": 1179960,
-      "readyOnTime": 148333,
+      "totalSaleable": 1165955,
+      "readyOnTime": 147626,
       "readyEarly": 2182,
-      "readyLate": 292761,
-      "noReadyDate": 736684
+      "readyLate": 285400,
+      "noReadyDate": 730747
     },
     "2027 HALF 2": {
-      "totalSaleable": 13776,
+      "totalSaleable": 17776,
       "readyOnTime": 763,
       "readyEarly": 12846,
       "readyLate": 0,
-      "noReadyDate": 167
+      "noReadyDate": 4167
     },
     "2026 HALF 1": {
       "totalSaleable": 11769,
@@ -1157,19 +1159,19 @@ const DATA = {
       "readyLate": 0,
       "noReadyDate": 0
     },
-    "2025 HALF 1": {
-      "totalSaleable": 15,
-      "readyOnTime": 1,
-      "readyEarly": 0,
-      "readyLate": 10,
-      "noReadyDate": 4
-    },
     "2025 HALF 2": {
       "totalSaleable": 1056,
       "readyOnTime": 62,
       "readyEarly": 123,
       "readyLate": 557,
       "noReadyDate": 314
+    },
+    "2025 HALF 1": {
+      "totalSaleable": 15,
+      "readyOnTime": 1,
+      "readyEarly": 0,
+      "readyLate": 10,
+      "noReadyDate": 4
     },
     "2024 HALF 1": {
       "totalSaleable": 3,
@@ -1191,9 +1193,9 @@ const DATA = {
       "common": "OAK, EMPIRE LIVE",
       "botanical": "QUERCUS VIRGINIANA EMPIRE R..",
       "category": "TREE EVERGREEN",
-      "saleable": 169206,
-      "revenuePot": 54061190,
-      "avgPrice": 434.41,
+      "saleable": 160674,
+      "revenuePot": 51341970,
+      "avgPrice": 427.93,
       "sellThroughPct": 0,
       "farms": [
         "GFL",
@@ -1206,7 +1208,7 @@ const DATA = {
       "category": "TREE EVERGREEN",
       "saleable": 100203,
       "revenuePot": 10134977.5,
-      "avgPrice": 174.51,
+      "avgPrice": 174.5,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1220,7 +1222,7 @@ const DATA = {
       "category": "TREE EVERGREEN",
       "saleable": 17471,
       "revenuePot": 4622409.9,
-      "avgPrice": 445.44,
+      "avgPrice": 448.84,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1247,9 +1249,9 @@ const DATA = {
       "common": "MAGNOLIA, LITTLE GEM",
       "botanical": "MAGNOLIA G LITTLE GEM FTG..",
       "category": "TREE EVERGREEN",
-      "saleable": 21131,
-      "revenuePot": 4044903,
-      "avgPrice": 267.76,
+      "saleable": 21130,
+      "revenuePot": 4044878,
+      "avgPrice": 269.59,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1266,7 +1268,7 @@ const DATA = {
       "category": "TREE EVERGREEN",
       "saleable": 36381,
       "revenuePot": 3236313,
-      "avgPrice": 165.33,
+      "avgPrice": 168.34,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1278,9 +1280,9 @@ const DATA = {
       "common": "HOLLY, EAGLESTON",
       "botanical": "ILEX ATTENUATA EAGLESTON TF..",
       "category": "TREE EVERGREEN",
-      "saleable": 9398,
-      "revenuePot": 2279995,
-      "avgPrice": 372.55,
+      "saleable": 9281,
+      "revenuePot": 2226395,
+      "avgPrice": 365.87,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1292,9 +1294,9 @@ const DATA = {
       "common": "OAK, SHUMARD",
       "botanical": "QUERCUS SHUMARDII..",
       "category": "TREE DECIDUOUS",
-      "saleable": 5248,
-      "revenuePot": 2120605,
-      "avgPrice": 725.28,
+      "saleable": 5237,
+      "revenuePot": 2119170,
+      "avgPrice": 733.21,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1308,8 +1310,8 @@ const DATA = {
       "common": "OAK, MONTERREY",
       "botanical": "QUERCUS POLYMORPHA..",
       "category": "TREE EVERGREEN",
-      "saleable": 5609,
-      "revenuePot": 1845937.5,
+      "saleable": 5618,
+      "revenuePot": 1847602.5,
       "avgPrice": 610.24,
       "sellThroughPct": 0,
       "farms": [
@@ -1320,8 +1322,8 @@ const DATA = {
       "common": "PALM, PYGMY DATE",
       "botanical": "PHOENIX ROEBELENII MT..",
       "category": "PALM",
-      "saleable": 16975,
-      "revenuePot": 1525102,
+      "saleable": 16893,
+      "revenuePot": 1523134,
       "avgPrice": 89.04,
       "sellThroughPct": 0,
       "farms": [
@@ -1333,9 +1335,9 @@ const DATA = {
       "common": "BOXWOOD, WINTER GEM",
       "botanical": "BUXUS M WINTER GEM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 150562,
-      "revenuePot": 1259790,
-      "avgPrice": 12.63,
+      "saleable": 152912,
+      "revenuePot": 1273890,
+      "avgPrice": 12.3,
       "sellThroughPct": 0,
       "farms": [
         "FAL",
@@ -1347,7 +1349,7 @@ const DATA = {
       "common": "PALM, GREEN MALAYAN COCONUT",
       "botanical": "COCOS NUCIFERA GREEN MALAYAN COCONUT..",
       "category": "PALM",
-      "saleable": 4625,
+      "saleable": 4623,
       "revenuePot": 1252800,
       "avgPrice": 388.52,
       "sellThroughPct": 0,
@@ -1370,28 +1372,27 @@ const DATA = {
       ]
     },
     {
-      "common": "MAGNOLIA, D.D. BLANCHARD",
-      "botanical": "MAGNOLIA D D BLANCHARD COL..",
-      "category": "TREE EVERGREEN",
-      "saleable": 2431,
-      "revenuePot": 886880,
-      "avgPrice": 530.22,
+      "common": "BROOM, SWEET",
+      "botanical": "CYTISUS RACEMOSUS..",
+      "category": "SHRUB EVERGREEN",
+      "saleable": 125872,
+      "revenuePot": 1004832,
+      "avgPrice": 12.67,
       "sellThroughPct": 0,
       "farms": [
-        "BNL",
-        "GFL",
-        "MCR"
+        "FAL"
       ]
     },
     {
-      "common": "HOLLY, EMERALD COLONNADE",
-      "botanical": "ILEX EMERALD COLONNADE R PP23905 MON..",
-      "category": "SHRUB EVERGREEN",
-      "saleable": 3739,
-      "revenuePot": 838015.6,
-      "avgPrice": 226.44,
+      "common": "MAGNOLIA, D.D. BLANCHARD",
+      "botanical": "MAGNOLIA D D BLANCHARD COL..",
+      "category": "TREE EVERGREEN",
+      "saleable": 2442,
+      "revenuePot": 892590,
+      "avgPrice": 550.93,
       "sellThroughPct": 0,
       "farms": [
+        "BNL",
         "GFL",
         "MCR"
       ]
@@ -1468,12 +1469,23 @@ const DATA = {
       ]
     },
     {
+      "common": "BLUEBERRY, BLESS YOUR HEART RABBITEYE",
+      "botanical": "VACCINIUM BLESS YOUR HEART PP16266 SUNB..",
+      "category": "EDIBLE",
+      "graded": 2885,
+      "avgPrice": 0,
+      "sellThroughPct": 100,
+      "farms": [
+        "STE"
+      ]
+    },
+    {
       "common": "LILY OF THE NILE, EVER TWILIGHT",
       "botanical": "AGAPANTHUS EVER TWILIGHT PP30162 SUNB..",
       "category": "PERENNIAL",
       "graded": 2796,
       "avgPrice": 0,
-      "sellThroughPct": 100,
+      "sellThroughPct": 100.9,
       "farms": [
         "HUN"
       ]
@@ -1560,17 +1572,6 @@ const DATA = {
       "farms": [
         "FAL"
       ]
-    },
-    {
-      "common": "HIBISCUS, HOLLYWOOD HOT SHOT IMPROVED",
-      "botanical": "HIBISCUS H HOT SHOT IMP PPAF PW..",
-      "category": "SHRUB EVERGREEN",
-      "graded": 1923,
-      "avgPrice": 0,
-      "sellThroughPct": 100,
-      "farms": [
-        "FAL"
-      ]
     }
   ],
   "slowMovers": [
@@ -1578,10 +1579,10 @@ const DATA = {
       "common": "OAK, EMPIRE LIVE",
       "botanical": "QUERCUS VIRGINIANA EMPIRE R..",
       "category": "TREE EVERGREEN",
-      "saleable": 169206,
-      "graded": 5438,
-      "revenuePot": 54061190,
-      "avgPrice": 434.41,
+      "saleable": 160674,
+      "graded": 5345,
+      "revenuePot": 51341970,
+      "avgPrice": 427.93,
       "sellThroughPct": 0,
       "farms": [
         "GFL",
@@ -1592,10 +1593,10 @@ const DATA = {
       "common": "BOXWOOD, WINTER GEM",
       "botanical": "BUXUS M WINTER GEM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 150562,
-      "graded": 58966,
-      "revenuePot": 1259790,
-      "avgPrice": 12.63,
+      "saleable": 152912,
+      "graded": 61243,
+      "revenuePot": 1273890,
+      "avgPrice": 12.3,
       "sellThroughPct": 0,
       "farms": [
         "FAL",
@@ -1604,13 +1605,26 @@ const DATA = {
       ]
     },
     {
+      "common": "BROOM, SWEET",
+      "botanical": "CYTISUS RACEMOSUS..",
+      "category": "SHRUB EVERGREEN",
+      "saleable": 125872,
+      "graded": 37202,
+      "revenuePot": 1004832,
+      "avgPrice": 12.67,
+      "sellThroughPct": 0,
+      "farms": [
+        "FAL"
+      ]
+    },
+    {
       "common": "HOLLY, NELLIE STEVENS",
       "botanical": "ILEX NELLIE R STEVENS COL..",
       "category": "TREE EVERGREEN",
       "saleable": 100203,
-      "graded": 16957,
+      "graded": 16924,
       "revenuePot": 10134977.5,
-      "avgPrice": 174.51,
+      "avgPrice": 174.5,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1622,10 +1636,10 @@ const DATA = {
       "common": "LIGUSTRUM, WAXLEAF TEXANUM PRIVET",
       "botanical": "LIGUSTRUM J TEXANUM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 89440,
-      "graded": 52212,
-      "revenuePot": 699721.95,
-      "avgPrice": 18.31,
+      "saleable": 91039,
+      "graded": 52164,
+      "revenuePot": 706909.9,
+      "avgPrice": 18.84,
       "sellThroughPct": 0,
       "farms": [
         "FAL",
@@ -1639,10 +1653,10 @@ const DATA = {
       "common": "BOXWOOD, JAPANESE",
       "botanical": "BUXUS M JAPONICA..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 63301,
-      "graded": 31511,
-      "revenuePot": 836097.4,
-      "avgPrice": 19.7,
+      "saleable": 63929,
+      "graded": 32720,
+      "revenuePot": 841757.4,
+      "avgPrice": 20.23,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
@@ -1654,12 +1668,27 @@ const DATA = {
       ]
     },
     {
+      "common": "EUONYMUS, GOLDEN JAPANESE",
+      "botanical": "EUONYMUS J AUREO-MARGINATUS..",
+      "category": "SHRUB EVERGREEN",
+      "saleable": 59684,
+      "graded": 25411,
+      "revenuePot": 422102,
+      "avgPrice": 8.18,
+      "sellThroughPct": 0,
+      "farms": [
+        "FAL",
+        "STE",
+        "WIN"
+      ]
+    },
+    {
       "common": "JASMINE, STAR",
       "botanical": "TRACHELOSPERMUM JASMINOIDES..",
       "category": "VINE",
-      "saleable": 58566,
-      "graded": 30236,
-      "revenuePot": 312367,
+      "saleable": 58582,
+      "graded": 30206,
+      "revenuePot": 312559,
       "avgPrice": 7.15,
       "sellThroughPct": 0,
       "farms": [
@@ -1671,18 +1700,17 @@ const DATA = {
       ]
     },
     {
-      "common": "EUONYMUS, GOLDEN JAPANESE",
-      "botanical": "EUONYMUS J AUREO-MARGINATUS..",
-      "category": "SHRUB EVERGREEN",
-      "saleable": 58527,
-      "graded": 24459,
-      "revenuePot": 415738.5,
-      "avgPrice": 8.38,
+      "common": "BOUGAINVILLEA, BARBARA KARST",
+      "botanical": "BOUGAINVILLEA BARBARA KARST STK..",
+      "category": "VINE",
+      "saleable": 41568,
+      "graded": 18479,
+      "revenuePot": 789259.5,
+      "avgPrice": 25.3,
       "sellThroughPct": 0,
       "farms": [
         "FAL",
-        "STE",
-        "WIN"
+        "PAU"
       ]
     },
     {
@@ -1702,9 +1730,9 @@ const DATA = {
       "common": "BOXWOOD, GREEN BEAUTY",
       "botanical": "BUXUS M GREEN BEAUTY..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 37883,
-      "graded": 13567,
-      "revenuePot": 380623,
+      "saleable": 37713,
+      "graded": 13501,
+      "revenuePot": 378583,
       "avgPrice": 17.07,
       "sellThroughPct": 0,
       "farms": [
@@ -1719,28 +1747,12 @@ const DATA = {
       "saleable": 36381,
       "graded": 3802,
       "revenuePot": 3236313,
-      "avgPrice": 165.33,
+      "avgPrice": 168.34,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
         "GFL",
         "MCR"
-      ]
-    },
-    {
-      "common": "BOTTLEBRUSH, LITTLE JOHN",
-      "botanical": "CALLISTEMON VIM LITTLE JOHN..",
-      "category": "SHRUB EVERGREEN",
-      "saleable": 36013,
-      "graded": 16814,
-      "revenuePot": 467977.4,
-      "avgPrice": 23.22,
-      "sellThroughPct": 0,
-      "farms": [
-        "BNL",
-        "GFL",
-        "PAU",
-        "WIN"
       ]
     },
     {
@@ -1757,18 +1769,18 @@ const DATA = {
       ]
     },
     {
-      "common": "NANDINA, GULF STREAM HEAVENLY BAMBOO",
-      "botanical": "NANDINA D GULF STREAM..",
+      "common": "BOTTLEBRUSH, LITTLE JOHN",
+      "botanical": "CALLISTEMON VIM LITTLE JOHN..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 30685,
-      "graded": 10713,
-      "revenuePot": 594183.8,
-      "avgPrice": 23.95,
+      "saleable": 35423,
+      "graded": 16625,
+      "revenuePot": 462637.4,
+      "avgPrice": 23.22,
       "sellThroughPct": 0,
       "farms": [
         "BNL",
-        "BRA",
-        "STE",
+        "GFL",
+        "PAU",
         "WIN"
       ]
     },
@@ -1784,21 +1796,6 @@ const DATA = {
       "farms": [
         "BNL",
         "GFL"
-      ]
-    },
-    {
-      "common": "JASMINE, CAROLINA",
-      "botanical": "GELSEMIUM SEMPERVIRENS STK..",
-      "category": "VINE",
-      "saleable": 30334,
-      "graded": 15794,
-      "revenuePot": 407300,
-      "avgPrice": 22.69,
-      "sellThroughPct": 0,
-      "farms": [
-        "FAL",
-        "PAU",
-        "WIN"
       ]
     }
   ],
@@ -1979,8 +1976,8 @@ const DATA = {
       "dw": "2027 HALF 1",
       "ready": "2028-04-01",
       "daysLate": 276,
-      "saleable": 11915,
-      "value": 142980
+      "saleable": 11415,
+      "value": 136980
     },
     {
       "item": "FICMIF0115",
@@ -1991,20 +1988,8 @@ const DATA = {
       "dw": "2026 HALF 2",
       "ready": "2027-03-01",
       "daysLate": 60,
-      "saleable": 2014,
-      "value": 120840
-    },
-    {
-      "item": "FICMIF0115",
-      "common": "FICUS, GLOSSY INDIAN LAUREL",
-      "botanical": "FICUS MICRO NITIDA COL..",
-      "size": "#015",
-      "farm": "MIR",
-      "dw": "2026 HALF 2",
-      "ready": "2027-03-01",
-      "daysLate": 60,
-      "saleable": 2014,
-      "value": 120840
+      "saleable": 2029,
+      "value": 121740
     },
     {
       "item": "DIOFUF0005",
@@ -2149,6 +2134,18 @@ const DATA = {
       "daysLate": 91,
       "saleable": 1800,
       "value": 65970
+    },
+    {
+      "item": "MAGGRF0265",
+      "common": "MAGNOLIA, CLAUDIA WANNAMAKER",
+      "botanical": "MAGNOLIA G CLAUDIA WANNAMAKER FG..",
+      "size": "#065",
+      "farm": "BNL",
+      "dw": "2026 HALF 2",
+      "ready": "2027-02-01",
+      "daysLate": 32,
+      "saleable": 127,
+      "value": 63500
     }
   ],
   "shortages": [
@@ -2367,7 +2364,7 @@ const DATA = {
       "common": "ELM, CEDAR",
       "botanical": "ULMUS CRASSIFOLIA..",
       "size": "#200",
-      "grade": "C",
+      "grade": "SS",
       "demandWindow": "2027 HALF 1",
       "saleable": 10,
       "price": 1850,
@@ -2381,7 +2378,7 @@ const DATA = {
       "common": "ELM, CEDAR",
       "botanical": "ULMUS CRASSIFOLIA..",
       "size": "#200",
-      "grade": "SS",
+      "grade": "C",
       "demandWindow": "2027 HALF 1",
       "saleable": 10,
       "price": 1850,
@@ -2527,17 +2524,6 @@ const DATA = {
       "common": "SYCAMORE, TRINITY MEXICAN 2.0",
       "botanical": "PLATANUS M. TRINITY 2.0 / SYCAMORE VHT..",
       "size": "#200",
-      "grade": "A",
-      "farm": "GFL",
-      "demandWindow": "2027 HALF 1",
-      "ready": null,
-      "price": 1753
-    },
-    {
-      "item": "PLAMES0482",
-      "common": "SYCAMORE, TRINITY MEXICAN 2.0",
-      "botanical": "PLATANUS M. TRINITY 2.0 / SYCAMORE VHT..",
-      "size": "#200",
       "grade": "SS",
       "farm": "GFL",
       "demandWindow": "2027 HALF 1",
@@ -2567,14 +2553,25 @@ const DATA = {
       "price": 1753
     },
     {
-      "item": "ILEATS0395",
-      "common": "HOLLY, EAGLESTON",
-      "botanical": "ILEX ATTENUATA EAGLESTON TF..",
-      "size": "#095",
+      "item": "PLAMES0482",
+      "common": "SYCAMORE, TRINITY MEXICAN 2.0",
+      "botanical": "PLATANUS M. TRINITY 2.0 / SYCAMORE VHT..",
+      "size": "#200",
       "grade": "A",
       "farm": "GFL",
       "demandWindow": "2027 HALF 1",
       "ready": null,
+      "price": 1753
+    },
+    {
+      "item": "ILEATS0395",
+      "common": "HOLLY, EAGLESTON",
+      "botanical": "ILEX ATTENUATA EAGLESTON TF..",
+      "size": "#095",
+      "grade": "SS",
+      "farm": "GFL",
+      "demandWindow": "2027 HALF 1",
+      "ready": "2027-04-01",
       "price": 800
     },
     {
@@ -2582,10 +2579,10 @@ const DATA = {
       "common": "HOLLY, EAGLESTON",
       "botanical": "ILEX ATTENUATA EAGLESTON TF..",
       "size": "#095",
-      "grade": "SS",
+      "grade": "A",
       "farm": "GFL",
       "demandWindow": "2027 HALF 1",
-      "ready": "2027-04-01",
+      "ready": null,
       "price": 800
     },
     {
@@ -2596,21 +2593,32 @@ const DATA = {
       "grade": "SS",
       "farm": "GFL",
       "demandWindow": "2027 HALF 1",
-      "ready": "2027-04-01",
+      "ready": "2027-03-01",
       "price": 730.45
     }
   ],
   "oversold": [
     {
       "farm": "GFL",
-      "item": "QUESHS0030",
-      "common": "OAK, SHUMARD",
-      "botanical": "QUERCUS SHUMARDII..",
-      "size": "#030",
+      "item": "QUEVRS0782",
+      "common": "OAK, EMPIRE LIVE",
+      "botanical": "QUERCUS VIRGINIANA EMPIRE R..",
+      "size": "#200",
       "grade": "A",
       "dw": "2027 HALF 1",
-      "qtyOver": 13,
-      "valueAtRisk": 2405
+      "qtyOver": 10,
+      "valueAtRisk": 18500
+    },
+    {
+      "farm": "GFL",
+      "item": "QUEVRS0782",
+      "common": "OAK, EMPIRE LIVE",
+      "botanical": "QUERCUS VIRGINIANA EMPIRE R..",
+      "size": "#200",
+      "grade": "A",
+      "dw": "2026 HALF 2",
+      "qtyOver": 10,
+      "valueAtRisk": 18500
     },
     {
       "farm": "GFL",
@@ -2633,6 +2641,50 @@ const DATA = {
       "dw": "2027 HALF 1",
       "qtyOver": 13,
       "valueAtRisk": 2405
+    },
+    {
+      "farm": "GFL",
+      "item": "QUESHS0030",
+      "common": "OAK, SHUMARD",
+      "botanical": "QUERCUS SHUMARDII..",
+      "size": "#030",
+      "grade": "A",
+      "dw": "2027 HALF 1",
+      "qtyOver": 13,
+      "valueAtRisk": 2405
+    },
+    {
+      "farm": "GFL",
+      "item": "QUEMUS0045",
+      "common": "OAK, CHINQUAPIN",
+      "botanical": "QUERCUS MUEHLENBERGII..",
+      "size": "#045",
+      "grade": "A",
+      "dw": "2026 HALF 2",
+      "qtyOver": 5,
+      "valueAtRisk": 1600
+    },
+    {
+      "farm": "GFL",
+      "item": "QUEMUS0045",
+      "common": "OAK, CHINQUAPIN",
+      "botanical": "QUERCUS MUEHLENBERGII..",
+      "size": "#045",
+      "grade": "A",
+      "dw": "2027 HALF 1",
+      "qtyOver": 5,
+      "valueAtRisk": 1600
+    },
+    {
+      "farm": "GFL",
+      "item": "QUEMUS0045",
+      "common": "OAK, CHINQUAPIN",
+      "botanical": "QUERCUS MUEHLENBERGII..",
+      "size": "#045",
+      "grade": "A",
+      "dw": "2026 HALF 2",
+      "qtyOver": 5,
+      "valueAtRisk": 1600
     },
     {
       "farm": "FOR",
@@ -2646,59 +2698,70 @@ const DATA = {
       "valueAtRisk": 1457.92
     },
     {
-      "farm": "WIN",
-      "item": "EURVIF0001",
-      "common": "DAISY, GREEN GOLDEN",
-      "botanical": "EURYOPS P VIRIDIS..",
-      "size": "#001",
-      "grade": "SS",
-      "dw": "2027 HALF 1",
-      "qtyOver": 20,
-      "valueAtRisk": 100
-    },
-    {
-      "farm": "HUN",
-      "item": "AGAEVF0503",
-      "common": "LILY OF THE NILE, EVER AMETHYST",
-      "botanical": "AGAPANTHUS EVER AMETHYST PP30163 SUNB..",
+      "farm": "HOM",
+      "item": "PHOROM0003",
+      "common": "PALM, PYGMY DATE",
+      "botanical": "PHOENIX ROEBELENII MT..",
       "size": "#003",
       "grade": "A",
       "dw": "2027 HALF 1",
-      "qtyOver": 15,
-      "valueAtRisk": 0
+      "qtyOver": 24,
+      "valueAtRisk": 576
     },
     {
-      "farm": "WIN",
-      "item": "AGATWF0208IN",
-      "common": "LILY OF THE NILE, INDIGO FROST",
-      "botanical": "AGAPANTHUS INDIGO FROST PP25519 SUNB..",
-      "size": "008 Inch",
-      "grade": "SS",
-      "dw": "2027 HALF 1",
-      "qtyOver": 139,
-      "valueAtRisk": 0
-    },
-    {
-      "farm": "HUN",
-      "item": "SENSKF0208IN",
-      "common": "SENECIO, SKYSCRAPER",
-      "botanical": "SENECIO SKYSCRAPER PP22188 SUNB..",
-      "size": "008 Inch",
+      "farm": "FAL",
+      "item": "RHOINF0905",
+      "common": "AZALEA, FORMOSA, LAVENDER",
+      "botanical": "AZALEA FORMOSA LAVENDER..",
+      "size": "#005",
       "grade": "A",
       "dw": "2027 HALF 1",
-      "qtyOver": 16,
-      "valueAtRisk": 0
+      "qtyOver": 8,
+      "valueAtRisk": 168
     },
     {
-      "farm": "HUN",
-      "item": "SENSKF0212IN",
-      "common": "SENECIO, SKYSCRAPER",
-      "botanical": "SENECIO SKYSCRAPER PP22188 SUNB..",
-      "size": "012 Inch",
+      "farm": "FAL",
+      "item": "AZAREF0005",
+      "common": "AZALEA, RED BIRD",
+      "botanical": "AZALEA RED BIRD..",
+      "size": "#005",
       "grade": "A",
       "dw": "2027 HALF 1",
-      "qtyOver": 10,
-      "valueAtRisk": 0
+      "qtyOver": 8,
+      "valueAtRisk": 168
+    },
+    {
+      "farm": "FAL",
+      "item": "CAMJAF0501",
+      "common": "CAMELLIA, KRAMER'S SUPREME",
+      "botanical": "CAM J KRAMERS SUPREME..",
+      "size": "#001",
+      "grade": "A",
+      "dw": "2027 HALF 1",
+      "qtyOver": 12,
+      "valueAtRisk": 126
+    },
+    {
+      "farm": "FAL",
+      "item": "CAMJAF0501",
+      "common": "CAMELLIA, KRAMER'S SUPREME",
+      "botanical": "CAM J KRAMERS SUPREME..",
+      "size": "#001",
+      "grade": "B",
+      "dw": "2026 HALF 2",
+      "qtyOver": 12,
+      "valueAtRisk": 126
+    },
+    {
+      "farm": "GFL",
+      "item": "ILEATS0315",
+      "common": "HOLLY, EAGLESTON",
+      "botanical": "ILEX ATTENUATA EAGLESTON TF..",
+      "size": "#015",
+      "grade": "A",
+      "dw": "2026 HALF 2",
+      "qtyOver": 1,
+      "valueAtRisk": 120
     }
   ]
 };
