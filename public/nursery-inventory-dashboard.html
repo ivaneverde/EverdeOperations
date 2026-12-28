@@ -288,13 +288,13 @@
 
   <header class="section">
     <h1>Supply Inventory &amp; Opportunity</h1>
-    <p class="sub">$157.4M revenue potential · 14 farms · 5,858 line items (Dec 24, 2026 snapshot). Saleable inventory, demand-window vs ready-date alignment, grade mix, and action lists from the weekly price list.</p>
+    <p class="sub">$157.3M revenue potential · 14 farms · 5,854 line items (Dec 28, 2026 snapshot). Saleable inventory, demand-window vs ready-date alignment, grade mix, and action lists from the weekly price list.</p>
   </header>
 
       <section class="grid grid-5">
-    <div class="stat info"><div class="v">$157.4M</div><div class="l">Revenue potential</div></div>
-    <div class="stat"><div class="v">3,677,405</div><div class="l">Saleable units</div></div>
-    <div class="stat"><div class="v">5,858</div><div class="l">SKUs · 1,393 products</div></div>
+    <div class="stat info"><div class="v">$157.3M</div><div class="l">Revenue potential</div></div>
+    <div class="stat"><div class="v">3,672,843</div><div class="l">Saleable units</div></div>
+    <div class="stat"><div class="v">5,854</div><div class="l">SKUs · 1,393 products</div></div>
     <div class="stat"><div class="v">14</div><div class="l">Farms · 5 regions</div></div>
     <div class="stat warning"><div class="v">$2.6M</div><div class="l">Aging stock value</div></div>
   </section>
@@ -302,9 +302,9 @@
   <section class="section grid" style="gap: 12px;">
     <div class="callout info">
       <div class="t">Supply snapshot: <em>units · value · timing risk</em></div>
-      <strong>Units:</strong> 3,677,405 saleable across 14 farms (1,393 botanical products).
-      <strong>Value:</strong> $157.4M revenue potential at list price.
-      <strong>Timing:</strong> $2.6M aging (329 rows) · 323,297 units ready late vs demand windows.
+      <strong>Units:</strong> 3,672,843 saleable across 14 farms (1,393 botanical products).
+      <strong>Value:</strong> $157.3M revenue potential at list price.
+      <strong>Timing:</strong> $2.6M aging (329 rows) · 323,784 units ready late vs demand windows.
     </div>
   </section>
 
@@ -343,7 +343,7 @@
 
   <section class="section">
     <h2>Plant grade mix</h2>
-    <p class="sub">Grade A is the premium saleable tier; SS (small/seedling) is propagation stock; GS, B, C are graded but lower spec. Across the network, <strong>30.4%</strong> of saleable units are grade A and <strong>57.5%</strong> are SS.</p>
+    <p class="sub">Grade A is the premium saleable tier; SS (small/seedling) is propagation stock; GS, B, C are graded but lower spec. Across the network, <strong>30.4%</strong> of saleable units are grade A and <strong>57.4%</strong> are SS.</p>
     <div class="grid grid-2" style="margin-top: 12px;">
       <div>
         <h3>Overall grade share</h3>
@@ -576,6 +576,8 @@
 
   
 
+  
+
   <section class="section">
     <h2>Where to focus next</h2>
     <div class="grid grid-2" style="margin-top: 12px;">
@@ -597,17 +599,17 @@
       </div>
       <div class="card">
         <div class="head"><span>Replenish high-value shortages</span><span class="pill danger">Replenish</span></div>
-        <div class="body">1074+ items priced ≥ $25 each have fewer than 25 saleable units against active demand windows — revenue-blockers for high-spec lines.</div>
+        <div class="body">1075+ items priced ≥ $25 each have fewer than 25 saleable units against active demand windows — revenue-blockers for high-spec lines.</div>
       </div>
       <div class="card">
-        <div class="head"><span>Reconcile 6 oversold rows</span><span class="pill danger">As of 2026-12-24</span></div>
-        <div class="body">Negative saleable counts mean over-allocation — 84 units committed beyond stock on hand (source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69168615_1.xls</code>). Review the largest exposures in the Over-committed tab.</div>
+        <div class="head"><span>Reconcile 7 oversold rows</span><span class="pill danger">As of 2026-12-28</span></div>
+        <div class="body">Negative saleable counts mean over-allocation — 90 units committed beyond stock on hand (source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69201483_1.xls</code>). Review the largest exposures in the Over-committed tab.</div>
       </div>
     </div>
   </section>
 
   <footer class="section">
-    <p class="small">Source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69168615_1.xls</code> · 5,858 rows × 27 columns · parsed 2026-12-24. Aging cutoff: ready date before parse date. Late = ready date after demand window's last day. Consumption % = max(0, graded − saleable) / graded.</p>
+    <p class="small">Source: <code>XXTT_INV_QA_LANDSCAPE_INV_PL_69201483_1.xls</code> · 5,854 rows × 27 columns · parsed 2026-12-28. Aging cutoff: ready date before parse date. Late = ready date after demand window's last day. Consumption % = max(0, graded − saleable) / graded.</p>
     <p class="small muted">To enable real "what's selling" rather than supply health, attach a sales/orders export with shipped quantities and dates.</p>
   </footer>
 
@@ -759,61 +761,61 @@
 <script>
 const DATA = {
   "meta": {
-    "sourceName": "XXTT_INV_QA_LANDSCAPE_INV_PL_69168615_1.xls",
-    "reportDate": "2026-12-24",
-    "rowCount": 5858,
+    "sourceName": "XXTT_INV_QA_LANDSCAPE_INV_PL_69201483_1.xls",
+    "reportDate": "2026-12-28",
+    "rowCount": 5854,
     "columnCount": 27,
-    "skuCount": 5858,
+    "skuCount": 5854,
     "productCount": 1393,
     "farmCount": 14,
     "regionCount": 5,
-    "totalSaleable": 3677405,
-    "totalGraded": 2637485,
-    "totalConsumed": 386306,
-    "totalRevenuePot": 157384709.61,
-    "agingValue": 2635246.75,
+    "totalSaleable": 3672843,
+    "totalGraded": 2634478,
+    "totalConsumed": 385690,
+    "totalRevenuePot": 157287487.51,
+    "agingValue": 2634478.75,
     "agingRowCount": 329,
-    "lateQty": 323297,
-    "shortageCount": 1074,
-    "oversoldRowCount": 6,
-    "oversoldUnits": 84
+    "lateQty": 323784,
+    "shortageCount": 1075,
+    "oversoldRowCount": 7,
+    "oversoldUnits": 90
   },
   "farmConsumption": {
     "WIN": {
       "region": "NOCAL",
-      "saleable": 965747,
-      "graded": 641301,
-      "consumed": 59311,
-      "consumptionPct": 9.2,
-      "revenuePot": 11419922.67,
-      "shortages": 80,
-      "zeroStock": 82,
+      "saleable": 962715,
+      "graded": 641387,
+      "consumed": 60513,
+      "consumptionPct": 9.4,
+      "revenuePot": 11382991.82,
+      "shortages": 81,
+      "zeroStock": 84,
       "gradeAPct": 17.7,
       "gradeSSPct": 77
     },
     "MIR": {
       "region": "SOCAL",
-      "saleable": 247873,
-      "graded": 234423,
-      "consumed": 14239,
-      "consumptionPct": 6.1,
-      "revenuePot": 4369281.25,
+      "saleable": 247427,
+      "graded": 233557,
+      "consumed": 13819,
+      "consumptionPct": 5.9,
+      "revenuePot": 4366533.3,
       "shortages": 25,
-      "zeroStock": 14,
+      "zeroStock": 15,
       "gradeAPct": 13.2,
       "gradeSSPct": 53.4
     },
     "STE": {
       "region": "SOCAL",
-      "saleable": 570276,
-      "graded": 474154,
-      "consumed": 39245,
-      "consumptionPct": 8.3,
-      "revenuePot": 7928451.11,
+      "saleable": 569147,
+      "graded": 472929,
+      "consumed": 39007,
+      "consumptionPct": 8.2,
+      "revenuePot": 7913898.61,
       "shortages": 80,
-      "zeroStock": 17,
-      "gradeAPct": 4.7,
-      "gradeSSPct": 80.6
+      "zeroStock": 18,
+      "gradeAPct": 4.6,
+      "gradeSSPct": 80.7
     },
     "GFL": {
       "region": "TX",
@@ -829,47 +831,47 @@ const DATA = {
     },
     "FOR": {
       "region": "OR",
-      "saleable": 276046,
+      "saleable": 275926,
       "graded": 166451,
-      "consumed": 17299,
+      "consumed": 17319,
       "consumptionPct": 10.4,
-      "revenuePot": 7848665.34,
+      "revenuePot": 7824065.34,
       "shortages": 50,
       "zeroStock": 4,
-      "gradeAPct": 97.8,
+      "gradeAPct": 97.7,
       "gradeSSPct": 0
     },
     "HUN": {
       "region": "SOCAL",
-      "saleable": 64767,
-      "graded": 67048,
-      "consumed": 10846,
-      "consumptionPct": 16.2,
-      "revenuePot": 818076.8,
-      "shortages": 8,
-      "zeroStock": 21,
+      "saleable": 64731,
+      "graded": 66636,
+      "consumed": 10470,
+      "consumptionPct": 15.7,
+      "revenuePot": 817261.8,
+      "shortages": 9,
+      "zeroStock": 20,
       "gradeAPct": 3.4,
-      "gradeSSPct": 40
+      "gradeSSPct": 40.1
     },
     "ESC": {
       "region": "SOCAL",
-      "saleable": 33296,
-      "graded": 34013,
+      "saleable": 33896,
+      "graded": 34613,
       "consumed": 717,
       "consumptionPct": 2.1,
-      "revenuePot": 174658.6,
+      "revenuePot": 177958.6,
       "shortages": 1,
       "zeroStock": 2,
-      "gradeAPct": 6.8,
-      "gradeSSPct": 89
+      "gradeAPct": 9.7,
+      "gradeSSPct": 86.1
     },
     "BNL": {
       "region": "FL",
-      "saleable": 164060,
-      "graded": 146696,
+      "saleable": 164015,
+      "graded": 146681,
       "consumed": 37529,
       "consumptionPct": 25.6,
-      "revenuePot": 11309987.7,
+      "revenuePot": 11296487.7,
       "shortages": 32,
       "zeroStock": 22,
       "gradeAPct": 91.5,
@@ -877,23 +879,23 @@ const DATA = {
     },
     "FAL": {
       "region": "SOCAL",
-      "saleable": 525456,
-      "graded": 400792,
-      "consumed": 103892,
+      "saleable": 525283,
+      "graded": 400150,
+      "consumed": 103440,
       "consumptionPct": 25.9,
-      "revenuePot": 7018418.04,
-      "shortages": 12,
-      "zeroStock": 64,
-      "gradeAPct": 2.7,
+      "revenuePot": 7015925.24,
+      "shortages": 11,
+      "zeroStock": 67,
+      "gradeAPct": 2.6,
       "gradeSSPct": 88
     },
     "BRA": {
       "region": "NOCAL",
-      "saleable": 15901,
-      "graded": 13612,
-      "consumed": 869,
-      "consumptionPct": 6.4,
-      "revenuePot": 1806593.35,
+      "saleable": 15882,
+      "graded": 13568,
+      "consumed": 844,
+      "consumptionPct": 6.2,
+      "revenuePot": 1805388.35,
       "shortages": 67,
       "zeroStock": 9,
       "gradeAPct": 7.7,
@@ -901,15 +903,15 @@ const DATA = {
     },
     "PAU": {
       "region": "SOCAL",
-      "saleable": 202667,
-      "graded": 180333,
-      "consumed": 7511,
-      "consumptionPct": 4.2,
-      "revenuePot": 4859408.75,
+      "saleable": 202505,
+      "graded": 179844,
+      "consumed": 7184,
+      "consumptionPct": 4,
+      "revenuePot": 4855730.75,
       "shortages": 18,
-      "zeroStock": 10,
-      "gradeAPct": 5.4,
-      "gradeSSPct": 72.7
+      "zeroStock": 9,
+      "gradeAPct": 5.3,
+      "gradeSSPct": 72.8
     },
     "OAS": {
       "region": "FL",
@@ -950,78 +952,78 @@ const DATA = {
   },
   "regions": {
     "NOCAL": {
-      "saleable": 981648,
-      "revenuePot": 13226516.02
+      "saleable": 978597,
+      "revenuePot": 13188380.17
     },
     "SOCAL": {
-      "saleable": 1644335,
-      "revenuePot": 25168294.55
+      "saleable": 1642989,
+      "revenuePot": 25147308.3
     },
     "TX": {
       "saleable": 542644,
       "revenuePot": 88672430.75
     },
     "OR": {
-      "saleable": 276046,
-      "revenuePot": 7848665.34
+      "saleable": 275926,
+      "revenuePot": 7824065.34
     },
     "FL": {
-      "saleable": 232732,
-      "revenuePot": 22468802.95
+      "saleable": 232687,
+      "revenuePot": 22455302.95
     }
   },
   "grades": {
     "SS": {
-      "saleable": 2113083
+      "saleable": 2109974
     },
     "C": {
-      "saleable": 176781
+      "saleable": 176748
     },
     "A": {
-      "saleable": 1117609
+      "saleable": 1116981
     },
     "B": {
-      "saleable": 52661
+      "saleable": 52146
     },
     "GS": {
-      "saleable": 217355
+      "saleable": 217084
     }
   },
   "categories": {
-    "SHRUB EVERGREEN": 1759695,
-    "TREE EVERGREEN": 399893,
-    "TREE DECIDUOUS": 99018,
-    "GRASS-LIKE": 276432,
-    "SUCCULENT/CACTUS": 114768,
-    "PERENNIAL": 230408,
-    "EDIBLE": 90823,
-    "CONIFER": 137199,
-    "AZALEA/RHODODENDRON": 37423,
-    "SHRUB DECIDUOUS": 74840,
-    "VINE": 283310,
+    "SHRUB EVERGREEN": 1757901,
+    "TREE EVERGREEN": 399845,
+    "TREE DECIDUOUS": 98917,
+    "GRASS-LIKE": 274630,
+    "SUCCULENT/CACTUS": 114721,
+    "PERENNIAL": 230865,
+    "EDIBLE": 90798,
+    "CONIFER": 137046,
+    "AZALEA/RHODODENDRON": 37383,
+    "SHRUB DECIDUOUS": 74869,
+    "VINE": 283076,
     "PALM": 74930,
-    "FERN": 15513,
-    "ROSE": 83237
+    "FERN": 15507,
+    "ROSE": 82445
   },
   "readyByMonth": {
-    "2027-04": 821532,
-    "2026-12": 44884,
-    "2027-03": 841901,
-    "2027-01": 183047,
+    "2027-04": 820331,
+    "2026-12": 44846,
+    "2027-03": 841163,
+    "2027-01": 182049,
     "2026-03": 4279,
-    "2027-05": 316979,
-    "2027-07": 44087,
-    "2027-06": 100101,
-    "2027-02": 253375,
+    "2027-05": 317093,
+    "2027-07": 44086,
+    "2027-06": 100143,
+    "2027-02": 253244,
     "2027-12": 8245,
     "2026-05": 280,
-    "2026-11": 12748,
+    "2026-11": 12717,
     "2027-10": 1814,
     "2026-09": 973,
     "2026-10": 1772,
     "2026-07": 936,
     "2028-04": 11265,
-    "2027-09": 860,
+    "2027-09": 854,
     "2027-08": 13075,
     "2028-07": 1453,
     "2026-02": 313,
@@ -1039,24 +1041,24 @@ const DATA = {
   },
   "farmGradeMatrix": {
     "WIN": {
-      "SS": 743712,
-      "A": 171230,
-      "GS": 29758,
-      "B": 18811,
-      "C": 2282
+      "SS": 741491,
+      "A": 170686,
+      "GS": 29592,
+      "B": 18743,
+      "C": 2249
     },
     "MIR": {
       "C": 33014,
-      "SS": 132310,
-      "A": 32755,
-      "B": 11628,
-      "GS": 38166
+      "SS": 132209,
+      "A": 32730,
+      "B": 11409,
+      "GS": 38065
     },
     "STE": {
-      "SS": 459544,
+      "SS": 459212,
       "C": 33388,
-      "A": 27086,
-      "B": 12856,
+      "A": 26452,
+      "B": 12693,
       "GS": 37402
     },
     "GFL": {
@@ -1066,7 +1068,7 @@ const DATA = {
       "GS": 27919
     },
     "FOR": {
-      "A": 269850,
+      "A": 269730,
       "C": 3307,
       "SS": 17,
       "B": 2606,
@@ -1076,17 +1078,17 @@ const DATA = {
       "C": 10851,
       "SS": 25933,
       "GS": 24907,
-      "B": 862,
+      "B": 832,
       "A": 2214
     },
     "ESC": {
-      "SS": 29635,
+      "SS": 29198,
       "B": 181,
-      "A": 2264,
+      "A": 3301,
       "C": 1216
     },
     "BNL": {
-      "A": 150090,
+      "A": 150045,
       "SS": 6612,
       "C": 7048,
       "B": 310
@@ -1094,22 +1096,22 @@ const DATA = {
     "FAL": {
       "SS": 462290,
       "C": 28827,
-      "A": 14079,
+      "A": 13906,
       "GS": 18013,
       "B": 2247
     },
     "BRA": {
-      "SS": 12746,
+      "SS": 12731,
       "A": 1222,
-      "GS": 1735,
+      "GS": 1731,
       "C": 163,
       "B": 35
     },
     "PAU": {
-      "SS": 147428,
-      "B": 3103,
+      "SS": 147425,
+      "B": 3068,
       "C": 6785,
-      "A": 10858,
+      "A": 10734,
       "GS": 34493
     },
     "OAS": {
@@ -1131,18 +1133,18 @@ const DATA = {
   },
   "demandReadyMatch": {
     "2027 HALF 1": {
-      "totalSaleable": 2698120,
-      "readyOnTime": 2260388,
-      "readyEarly": 7772,
-      "readyLate": 55803,
-      "noReadyDate": 374157
+      "totalSaleable": 2693792,
+      "readyOnTime": 2256984,
+      "readyEarly": 7750,
+      "readyLate": 55802,
+      "noReadyDate": 373256
     },
     "2026 HALF 2": {
-      "totalSaleable": 946269,
-      "readyOnTime": 57950,
+      "totalSaleable": 946043,
+      "readyOnTime": 57903,
       "readyEarly": 331,
-      "readyLate": 261658,
-      "noReadyDate": 626330
+      "readyLate": 262146,
+      "noReadyDate": 625663
     },
     "2027 HALF 2": {
       "totalSaleable": 17618,
@@ -1262,8 +1264,8 @@ const DATA = {
       "common": "MAGNOLIA, LITTLE GEM",
       "botanical": "MAGNOLIA G LITTLE GEM FTG..",
       "category": "TREE EVERGREEN",
-      "saleable": 20956,
-      "revenuePot": 4033622,
+      "saleable": 20955,
+      "revenuePot": 4033537,
       "avgPrice": 271.45,
       "sellThroughPct": 0,
       "farms": [
@@ -1348,8 +1350,8 @@ const DATA = {
       "common": "BOXWOOD, WINTER GEM",
       "botanical": "BUXUS M WINTER GEM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 160497,
-      "revenuePot": 1459998,
+      "saleable": 160437,
+      "revenuePot": 1459638,
       "avgPrice": 12.86,
       "sellThroughPct": 0,
       "farms": [
@@ -1492,7 +1494,7 @@ const DATA = {
       "common": "LILY OF THE NILE, EVER TWILIGHT",
       "botanical": "AGAPANTHUS EVER TWILIGHT PP30162 SUNB..",
       "category": "PERENNIAL",
-      "graded": 2716,
+      "graded": 2681,
       "avgPrice": 0,
       "sellThroughPct": 100,
       "farms": [
@@ -1601,9 +1603,9 @@ const DATA = {
       "common": "BOXWOOD, WINTER GEM",
       "botanical": "BUXUS M WINTER GEM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 160497,
+      "saleable": 160437,
       "graded": 61620,
-      "revenuePot": 1459998,
+      "revenuePot": 1459638,
       "avgPrice": 12.86,
       "sellThroughPct": 0,
       "farms": [
@@ -1644,9 +1646,9 @@ const DATA = {
       "common": "LIGUSTRUM, WAXLEAF TEXANUM PRIVET",
       "botanical": "LIGUSTRUM J TEXANUM..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 91041,
+      "saleable": 90294,
       "graded": 52250,
-      "revenuePot": 708980.4,
+      "revenuePot": 699979.05,
       "avgPrice": 19.82,
       "sellThroughPct": 0,
       "farms": [
@@ -1661,9 +1663,9 @@ const DATA = {
       "common": "EUONYMUS, GOLDEN JAPANESE",
       "botanical": "EUONYMUS J AUREO-MARGINATUS..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 85803,
-      "graded": 30414,
-      "revenuePot": 565756.5,
+      "saleable": 85693,
+      "graded": 30394,
+      "revenuePot": 565151.5,
       "avgPrice": 8,
       "sellThroughPct": 0,
       "farms": [
@@ -1676,9 +1678,9 @@ const DATA = {
       "common": "BOXWOOD, JAPANESE",
       "botanical": "BUXUS M JAPONICA..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 63333,
-      "graded": 32151,
-      "revenuePot": 833795.4,
+      "saleable": 63037,
+      "graded": 32016,
+      "revenuePot": 832273.4,
       "avgPrice": 20.23,
       "sellThroughPct": 0,
       "farms": [
@@ -1694,9 +1696,9 @@ const DATA = {
       "common": "JASMINE, STAR",
       "botanical": "TRACHELOSPERMUM JASMINOIDES..",
       "category": "VINE",
-      "saleable": 59576,
+      "saleable": 59503,
       "graded": 29923,
-      "revenuePot": 317025,
+      "revenuePot": 316569,
       "avgPrice": 7.15,
       "sellThroughPct": 0,
       "farms": [
@@ -1711,9 +1713,9 @@ const DATA = {
       "common": "BOTTLEBRUSH, LITTLE JOHN",
       "botanical": "CALLISTEMON VIM LITTLE JOHN..",
       "category": "SHRUB EVERGREEN",
-      "saleable": 41343,
-      "graded": 21325,
-      "revenuePot": 520243.4,
+      "saleable": 41247,
+      "graded": 21233,
+      "revenuePot": 519235.4,
       "avgPrice": 21.73,
       "sellThroughPct": 0,
       "farms": [
@@ -1727,9 +1729,9 @@ const DATA = {
       "common": "BOUGAINVILLEA, BARBARA KARST",
       "botanical": "BOUGAINVILLEA BARBARA KARST STK..",
       "category": "VINE",
-      "saleable": 40041,
-      "graded": 18412,
-      "revenuePot": 751462.5,
+      "saleable": 39951,
+      "graded": 18291,
+      "revenuePot": 750247.5,
       "avgPrice": 25.27,
       "sellThroughPct": 0,
       "farms": [
@@ -2671,6 +2673,17 @@ const DATA = {
       "dw": "2027 HALF 1",
       "qtyOver": 5,
       "valueAtRisk": 215
+    },
+    {
+      "farm": "HUN",
+      "item": "AGAEVF0503",
+      "common": "LILY OF THE NILE, EVER AMETHYST",
+      "botanical": "AGAPANTHUS EVER AMETHYST PP30163 SUNB..",
+      "size": "#003",
+      "grade": "A",
+      "dw": "2027 HALF 1",
+      "qtyOver": 6,
+      "valueAtRisk": 0
     }
   ]
 };
